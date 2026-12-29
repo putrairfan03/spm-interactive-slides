@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPM English Paper 1 (1119/1) — Interactive Floral Purple Course</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --plum: #4a1d6b;
+    --violet: #6d28d9;
+    --lavender: #a78bfa;
+    --lilac: #f3e8ff;
+    --blush: #fdf4ff;
+    --petal: #e9d5ff;
+    --rose: #be123c;
+    --sage: #0f766e;
+    --gold: #d97706;
+    --ink: #2e1065;
+    --muted: #6b5b7b;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #240b36 0%, #3b175e 55%, #1f1035 100%);
+    color: var(--ink);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .deck {
+    width: min(1180px, 96vw);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 28px 80px rgba(15, 5, 30, 0.65);
+    overflow: hidden;
+    border: 2px solid rgba(216, 180, 254, 0.45);
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 36px 50px 46px;
+    position: relative;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 95% 8%, rgba(216,180,254,0.34) 0%, transparent 32%),
+      radial-gradient(circle at 4% 92%, rgba(245,208,254,0.35) 0%, transparent 34%),
+      linear-gradient(180deg, #fdfaff 0%, #f8f2ff 100%);
+    overflow: hidden;
+  }
+  .slide.active { display: flex; animation: slideIn 0.32s cubic-bezier(.2,.8,.2,1); }
+  @keyframes slideIn {
+    from { opacity: 0.15; transform: translateY(10px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #581c87, #9333ea, #c084fc, #e879f9, #6d28d9);
+    z-index: 3;
+  }
+  /* Corner floral SVG ornament on content slides */
+  .floral-corner {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.24;
+    z-index: 0;
+  }
+  .floral-corner.tr { top: -8px; right: -8px; width: 170px; }
+  .floral-corner.bl { bottom: -12px; left: -12px; width: 150px; transform: rotate(180deg); }
+  .content-z { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+  /* Cover Slide */
+  .slide.cover {
+    background:
+      radial-gradient(ellipse at 78% 22%, rgba(232,121,249,0.26) 0%, transparent 40%),
+      radial-gradient(ellipse at 12% 84%, rgba(167,139,250,0.28) 0%, transparent 42%),
+      radial-gradient(ellipse at 50% 50%, #4c1d95 0%, #2e1065 72%, #1b0836 100%);
+    color: #fff;
+    justify-content: center;
+  }
+  .slide.cover::before { display: none; }
+  .cover-flower-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-title-glow {
+    text-shadow: 0 6px 26px rgba(24, 6, 48, 0.72), 0 0 28px rgba(216, 180, 254, 0.25);
+  }
+  .petal-float {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    animation: petalDrift linear infinite;
+    opacity: 0.65;
+  }
+  @keyframes petalDrift {
+    0% { transform: translateY(-40px) rotate(0deg) translateX(0px); opacity: 0; }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.6; }
+    100% { transform: translateY(680px) rotate(320deg) translateX(34px); opacity: 0; }
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.24);
+  }
+  .pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: var(--lilac);
+    color: var(--violet);
+    border: 1px solid #d8b4fe;
+    margin-bottom: 10px;
+  }
+  .cover .pill { background: rgba(255,255,255,0.18); color: #f5d0fe; border-color: rgba(255,255,255,0.28); }
+  h1 { font-size: 44px; font-weight: 800; line-height: 1.12; margin-bottom: 12px; font-family: Georgia, "Times New Roman", serif; }
+  .cover p { font-size: 18px; color: #f3e8ff; line-height: 1.5; max-width: 650px; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    color: var(--plum);
+    margin-bottom: 12px;
+    padding-bottom: 7px;
+    border-bottom: 2.5px solid #c084fc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+  .cols-55 { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; flex: 1; min-height: 0; }
+  .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; flex: 1; min-height: 0; }
+  .card {
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid #e9d5ff;
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: 0 8px 22px rgba(88, 28, 135, 0.07);
+  }
+  .card h3 { color: var(--plum); font-size: 16.5px; margin-bottom: 7px; }
+  .card.soft { background: #faf5ff; border-color: #d8b4fe; }
+  .card.scroll { overflow-y: auto; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .cover-tag {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.26);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  /* Audio Control Bar */
+  .audio-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f3e8ff;
+    border: 1.5px solid #d8b4fe;
+    border-radius: 99px;
+    padding: 4px 12px 4px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--plum);
+  }
+  .audio-btn {
+    background: var(--violet);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .audio-btn:hover { background: #5b21b6; transform: scale(1.04); }
+  .audio-btn.stop { background: #be123c; }
+  .eq-bars { display: inline-flex; gap: 2px; height: 14px; align-items: flex-end; }
+  .eq-bars span { width: 3px; height: 4px; background: var(--violet); border-radius: 2px; transition: height 0.2s; }
+  .eq-bars.playing span:nth-child(1) { animation: bounceBar 0.55s ease-in-out infinite; }
+  .eq-bars.playing span:nth-child(2) { animation: bounceBar 0.4s ease-in-out infinite 0.1s; }
+  .eq-bars.playing span:nth-child(3) { animation: bounceBar 0.6s ease-in-out infinite 0.2s; }
+  @keyframes bounceBar { 0%,100% { height: 4px; } 50% { height: 14px; } }
+  .voice-select {
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--plum);
+    background: #fff;
+    border: 1px solid #c084fc;
+    border-radius: 99px;
+    padding: 3px 8px;
+    max-width: 145px;
+    cursor: pointer;
+  }
+  .spoken-sent {
+    border-radius: 6px;
+    padding: 1px 3px;
+    transition: background 0.28s ease, color 0.28s ease;
+  }
+  .spoken-sent.now-speaking {
+    background: #ede9fe;
+    color: #4c1d95;
+    box-shadow: 0 0 0 3px #ede9fe;
+  }
+
+  /* Interactive Questions */
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #faf5ff;
+    border: 1.5px solid #d8b4fe;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 7px;
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    font-family: inherit;
+  }
+  .opt-btn:hover:not(:disabled) { background: #ede9fe; border-color: var(--violet); transform: translateX(3px); }
+  .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #064e3b; font-weight: 700; animation: popCorrect 0.3s ease; }
+  .opt-btn.wrong { background: #ffe4e6; border-color: #be123c; color: #881337; animation: shake 0.3s ease; }
+  @keyframes popCorrect { 0%{transform:scale(1)} 50%{transform:scale(1.025)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .feedback {
+    display: none;
+    margin-top: 6px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #ecfdf5; border-left: 4px solid #059669; color: #065f46; }
+  .feedback.no { background: #fff1f2; border-left: 4px solid #be123c; color: #9f1239; }
+
+  /* Cloze dropdown */
+  .cloze-select {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--plum);
+    background: #ede9fe;
+    border: 1.5px solid #a855f7;
+    border-radius: 6px;
+    padding: 2px 6px;
+    cursor: pointer;
+  }
+  .cloze-select.ok { background: #d1fae5; border-color: #059669; color: #065f46; }
+  .cloze-select.no { background: #ffe4e6; border-color: #be123c; color: #9f1239; }
+
+  /* Gapped text & short answer */
+  .gap-box {
+    display: inline-block;
+    min-width: 115px;
+    border-bottom: 2.5px dashed #9333ea;
+    background: #faf5ff;
+    color: var(--violet);
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 6px 6px 0 0;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .gap-box.filled { background: #ede9fe; border-bottom-style: solid; }
+  .gap-box.ok { background: #d1fae5; border-color: #059669; color: #065f46; }
+  .gap-box.no { background: #ffe4e6; border-color: #be123c; color: #9f1239; }
+  .sent-chip {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid #d8b4fe;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sent-chip:hover { background: #f3e8ff; border-color: var(--violet); }
+  .sent-chip.selected { background: #6d28d9; color: #fff; border-color: #4c1d95; }
+
+  .blank-input {
+    border: 1.5px solid #a855f7;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 13px;
+    width: 140px;
+    color: var(--ink);
+    background: #faf5ff;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #6d28d9, #9333ea);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+  th, td { border: 1px solid #d8b4fe; padding: 7px 10px; text-align: left; }
+  th { background: var(--plum); color: #fff; }
+  tr:nth-child(even) td { background: #faf5ff; }
+  .score-badge {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    z-index: 10;
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid #c084fc;
+    color: var(--plum);
+    border-radius: 99px;
+    padding: 4px 13px;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(74, 29, 107, 0.14);
+  }
+  .cover .score-badge { display: none; }
+  .footer {
+    position: absolute;
+    bottom: 12px;
+    left: 50px;
+    right: 50px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+    z-index: 2;
+  }
+  .cover .footer { color: rgba(255,255,255,0.75); }
+  .progress {
+    position: absolute;
+    bottom: 0; left: 0; height: 4px;
+    background: linear-gradient(90deg, #9333ea, #e879f9);
+    transition: width 0.25s ease;
+    z-index: 5;
+  }
+  .controls {
+    width: min(1180px, 96vw);
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e9d5ff;
+    font-size: 13px;
+  }
+  .controls button {
+    background: rgba(109,40,217,0.45);
+    color: #fff;
+    border: 1px solid rgba(216,180,254,0.45);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .controls button:hover { background: rgba(147,51,234,0.7); }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+  <div class="score-badge" id="scoreBadge">Score: 0 / 16</div>
+
+  <!-- SLIDE 1: FLORAL PURPLE COVER -->
+  <section class="slide cover active">
+    <!-- Layered Fresh Purple Flower Botanical Arrangement (SVG) -->
+    <svg class="cover-flower-bg" viewBox="0 0 1180 664" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="roseOuter" cx="38%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#f5d0fe"/>
+          <stop offset="48%" stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#4c1d95"/>
+        </radialGradient>
+        <radialGradient id="roseMid" cx="40%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#fdf4ff"/>
+          <stop offset="45%" stop-color="#c084fc"/>
+          <stop offset="100%" stop-color="#581c87"/>
+        </radialGradient>
+        <radialGradient id="roseCore" cx="45%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fff"/>
+          <stop offset="40%" stop-color="#e879f9"/>
+          <stop offset="100%" stop-color="#6b21a8"/>
+        </radialGradient>
+        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a7f3d0"/>
+          <stop offset="55%" stop-color="#34d399"/>
+          <stop offset="100%" stop-color="#065f46"/>
+        </linearGradient>
+        <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6ee7b7"/>
+          <stop offset="100%" stop-color="#064e3b"/>
+        </linearGradient>
+        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#140426" flood-opacity="0.45"/>
+        </filter>
+      </defs>
+
+      <!-- Eucalyptus & Foliage Framing Right Side -->
+      <g opacity="0.88" filter="url(#softShadow)">
+        <path d="M1190 40 C1080 120, 1020 220, 960 360" stroke="url(#stemGrad)" stroke-width="5" fill="none"/>
+        <path d="M1070 110 C1030 70, 995 75, 982 118 C1018 132, 1052 128, 1070 110 Z" fill="url(#leafGrad)"/>
+        <path d="M1105 160 C1140 120, 1175 130, 1182 175 C1150 188, 1122 180, 1105 160 Z" fill="url(#leafGrad)"/>
+        <path d="M1025 190 C970 175, 945 202, 955 240 C990 238, 1018 218, 1025 190 Z" fill="url(#leafGrad)"/>
+        <path d="M1075 275 C1135 255, 1165 280, 1152 325 C1118 320, 1090 302, 1075 275 Z" fill="url(#leafGrad)"/>
+        <path d="M-10 660 C60 560, 145 520, 260 520" stroke="url(#stemGrad)" stroke-width="5" fill="none"/>
+        <path d="M60 580 C15 535, 18 492, 62 480 C82 515, 80 555, 60 580 Z" fill="url(#leafGrad)"/>
+        <path d="M120 555 C120 500, 160 476, 198 492 C185 528, 158 550, 120 555 Z" fill="url(#leafGrad)"/>
+        <path d="M135 615 C185 595, 225 615, 222 656 C185 660, 155 642, 135 615 Z" fill="url(#leafGrad)"/>
+      </g>
+
+      <!-- Fresh Lavender Sprigs -->
+      <g opacity="0.92">
+        <path d="M1010 -10 C985 60, 955 120, 920 180" stroke="#34d399" stroke-width="3" fill="none"/>
+        <g fill="#d8b4fe">
+          <ellipse cx="972" cy="70" rx="10" ry="6" transform="rotate(-35 972 70)"/>
+          <ellipse cx="958" cy="95" rx="11" ry="6.5" transform="rotate(-30 958 95)"/>
+          <ellipse cx="944" cy="122" rx="10" ry="6" transform="rotate(-25 944 122)"/>
+          <ellipse cx="932" cy="146" rx="9" ry="5.5" transform="rotate(-22 932 146)"/>
+        </g>
+        <g fill="#a855f7">
+          <ellipse cx="984" cy="80" rx="9" ry="5" transform="rotate(28 984 80)"/>
+          <ellipse cx="970" cy="108" rx="9.5" ry="5.5" transform="rotate(25 970 108)"/>
+          <ellipse cx="955" cy="134" rx="8.5" ry="5" transform="rotate(20 955 134)"/>
+        </g>
+      </g>
+
+      <!-- Main Realistic Purple Garden Rose (Top Right) -->
+      <g transform="translate(1070, 95)" filter="url(#softShadow)">
+        <ellipse cx="0" cy="-56" rx="34" ry="44" fill="url(#roseOuter)" transform="rotate(10)"/>
+        <ellipse cx="0" cy="-56" rx="34" ry="44" fill="url(#roseOuter)" transform="rotate(82)"/>
+        <ellipse cx="0" cy="-56" rx="34" ry="44" fill="url(#roseOuter)" transform="rotate(154)"/>
+        <ellipse cx="0" cy="-56" rx="34" ry="44" fill="url(#roseOuter)" transform="rotate(226)"/>
+        <ellipse cx="0" cy="-56" rx="34" ry="44" fill="url(#roseOuter)" transform="rotate(298)"/>
+        <ellipse cx="0" cy="-36" rx="26" ry="34" fill="url(#roseMid)" transform="rotate(35)"/>
+        <ellipse cx="0" cy="-36" rx="26" ry="34" fill="url(#roseMid)" transform="rotate(107)"/>
+        <ellipse cx="0" cy="-36" rx="26" ry="34" fill="url(#roseMid)" transform="rotate(179)"/>
+        <ellipse cx="0" cy="-36" rx="26" ry="34" fill="url(#roseMid)" transform="rotate(251)"/>
+        <ellipse cx="0" cy="-36" rx="26" ry="34" fill="url(#roseMid)" transform="rotate(323)"/>
+        <circle cx="0" cy="0" r="26" fill="url(#roseCore)"/>
+        <path d="M-12 -6 C-4 -18, 12 -14, 10 0 C8 12, -10 12, -10 0 C-10 -6, 0 -8, 4 -2" fill="none" stroke="#fff" stroke-width="2.2" opacity="0.72"/>
+        <circle cx="-46" cy="24" r="5" fill="#fff" opacity="0.7"/>
+        <circle cx="-48" cy="22" r="1.8" fill="#fff"/>
+      </g>
+
+      <!-- Secondary Purple Garden Rose (Bottom Right) -->
+      <g transform="translate(1095, 575) scale(1.12)" filter="url(#softShadow)">
+        <ellipse cx="0" cy="-52" rx="32" ry="42" fill="url(#roseOuter)" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-52" rx="32" ry="42" fill="url(#roseOuter)" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-52" rx="32" ry="42" fill="url(#roseOuter)" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-52" rx="32" ry="42" fill="url(#roseOuter)" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-52" rx="32" ry="42" fill="url(#roseOuter)" transform="rotate(288)"/>
+        <ellipse cx="0" cy="-32" rx="23" ry="31" fill="url(#roseMid)" transform="rotate(36)"/>
+        <ellipse cx="0" cy="-32" rx="23" ry="31" fill="url(#roseMid)" transform="rotate(108)"/>
+        <ellipse cx="0" cy="-32" rx="23" ry="31" fill="url(#roseMid)" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-32" rx="23" ry="31" fill="url(#roseMid)" transform="rotate(252)"/>
+        <ellipse cx="0" cy="-32" rx="23" ry="31" fill="url(#roseMid)" transform="rotate(324)"/>
+        <circle cx="0" cy="0" r="24" fill="url(#roseCore)"/>
+      </g>
+
+      <!-- Delicate Lilac Blossom (Bottom Left Accent) -->
+      <g transform="translate(48, 610) scale(0.85)" filter="url(#softShadow)">
+        <ellipse cx="0" cy="-42" rx="26" ry="36" fill="url(#roseMid)" transform="rotate(20)"/>
+        <ellipse cx="0" cy="-42" rx="26" ry="36" fill="url(#roseMid)" transform="rotate(92)"/>
+        <ellipse cx="0" cy="-42" rx="26" ry="36" fill="url(#roseMid)" transform="rotate(164)"/>
+        <ellipse cx="0" cy="-42" rx="26" ry="36" fill="url(#roseMid)" transform="rotate(236)"/>
+        <ellipse cx="0" cy="-42" rx="26" ry="36" fill="url(#roseMid)" transform="rotate(308)"/>
+        <circle cx="0" cy="0" r="17" fill="#fde047"/>
+        <circle cx="0" cy="0" r="10" fill="#ca8a04"/>
+      </g>
+    </svg>
+
+    <div id="petalsLayer"></div>
+    <div class="cover-grid">
+      <div>
+        <span class="pill">SPM English 1119/1 &bull; KSSM CEFR B1–B2</span>
+        <h1 class="cover-title-glow">Reading &amp; Use<br>of English</h1>
+        <p>A complete interactive floral-purple course for <strong>SPM Paper 1</strong> — featuring all 5 exam parts, audio read-aloud, illustrated texts, instant grading, and animations.</p>
+        <div class="tag-row">
+          <div class="cover-tag"><strong>Parts 1–5</strong> Full Format</div>
+          <div class="cover-tag"><strong>Audio</strong> Built-in Voice</div>
+          <div class="cover-tag"><strong>16</strong> Interactive Questions</div>
+          <div class="cover-tag"><strong>Live</strong> Score Tracker</div>
+        </div>
+      </div>
+      <div class="cover-card">
+        <svg viewBox="0 0 220 175" width="100%" style="max-height:170px; margin-bottom:6px;">
+          <defs>
+            <radialGradient id="fglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fdf4ff" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#a855f7" stop-opacity="0.08"/>
+            </radialGradient>
+          </defs>
+          <circle cx="110" cy="84" r="68" fill="url(#fglow)"/>
+          <path d="M56 108 C30 88, 34 56, 58 46 C66 68, 66 90, 56 108 Z" fill="url(#leafGrad)"/>
+          <path d="M164 108 C190 88, 186 56, 162 46 C154 68, 154 90, 164 108 Z" fill="url(#leafGrad)"/>
+          <g transform="translate(110,82)">
+            <ellipse cx="0" cy="-28" rx="16" ry="26" fill="url(#roseOuter)" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-28" rx="16" ry="26" fill="url(#roseOuter)" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-28" rx="16" ry="26" fill="url(#roseOuter)" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-28" rx="16" ry="26" fill="url(#roseOuter)" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-28" rx="16" ry="26" fill="url(#roseOuter)" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-28" rx="16" ry="26" fill="url(#roseOuter)" transform="rotate(300)"/>
+            <ellipse cx="0" cy="-18" rx="12" ry="18" fill="url(#roseMid)" transform="rotate(30)"/>
+            <ellipse cx="0" cy="-18" rx="12" ry="18" fill="url(#roseMid)" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-18" rx="12" ry="18" fill="url(#roseMid)" transform="rotate(150)"/>
+            <ellipse cx="0" cy="-18" rx="12" ry="18" fill="url(#roseMid)" transform="rotate(210)"/>
+            <ellipse cx="0" cy="-18" rx="12" ry="18" fill="url(#roseMid)" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-18" rx="12" ry="18" fill="url(#roseMid)" transform="rotate(330)"/>
+            <circle cx="0" cy="0" r="14" fill="url(#roseCore)"/>
+            <circle cx="-18" cy="-22" r="3" fill="#fff" opacity="0.75"/>
+          </g>
+          <text x="110" y="162" text-anchor="middle" fill="#f3e8ff" font-family="Georgia,serif" font-size="14" font-weight="bold">CODE 1119/1 &bull; 1 hr 30 min</text>
+        </svg>
+        <div style="font-size:13px; color:#f3e8ff; margin-top:4px;">Press <strong>&rarr;</strong> or click <strong>Next</strong> to bloom into Part 1!</div>
+      </div>
+    </div>
+    <div class="footer"><span>Aligned with KPM KSSM English (CEFR-aligned) Syllabus</span><span>Slide 1 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 2: Syllabus Roadmap -->
+  <section class="slide">
+    <svg class="floral-corner tr" viewBox="0 0 180 180"><circle cx="135" cy="45" r="24" fill="#c084fc"/><circle cx="105" cy="60" r="18" fill="#e879f9"/><circle cx="150" cy="82" r="20" fill="#a78bfa"/><circle cx="130" cy="56" r="9" fill="#fde047"/></svg>
+    <div class="content-z">
+      <span class="pill">Course Roadmap &bull; Official Format</span>
+      <h2><span>SPM Paper 1 (1119/1) Structure</span></h2>
+      <table>
+        <thead>
+          <tr><th style="width:14%">Part</th><th style="width:26%">Section Name</th><th style="width:18%">Questions</th><th style="width:42%">Skill Tested &amp; Exam Tip</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Part 1</strong></td><td>Short Texts (MCQ A/B/C)</td><td>Q1 – Q8 (8 marks)</td><td>Notices, emails, signs, ads &amp; messages. Read <em>who/why/when</em> carefully!</td></tr>
+          <tr><td><strong>Part 2</strong></td><td>Cloze Passage (A/B/C/D)</td><td>Q9 – Q18 (10 marks)</td><td>Grammar, tenses, connectors &amp; collocations in context.</td></tr>
+          <tr><td><strong>Part 3</strong></td><td>Longer Reading Text</td><td>Q19 – Q26 (8 marks)</td><td>Comprehension, writer’s tone, inference &amp; main ideas.</td></tr>
+          <tr><td><strong>Part 4</strong></td><td>Gapped Text (A–H)</td><td>Q27 – Q32 (6 marks)</td><td>Cohesion &amp; discourse markers. Match pronouns &amp; flow! (2 distractors)</td></tr>
+          <tr><td><strong>Part 5</strong></td><td>Matching &amp; Info Transfer</td><td>Q33 – Q40 (8 marks)</td><td>Scan key facts (4 matching + 4 exact-word completion).</td></tr>
+        </tbody>
+      </table>
+      <div class="cols-3" style="margin-top:14px; flex:0;">
+        <div class="card soft" style="text-align:center;"><strong>Total Marks</strong><br><span style="font-size:22px;font-weight:800;color:var(--violet);">40 Marks</span></div>
+        <div class="card soft" style="text-align:center;"><strong>Time Allowed</strong><br><span style="font-size:22px;font-weight:800;color:var(--violet);">90 Minutes</span></div>
+        <div class="card soft" style="text-align:center;"><strong>Target CEFR Level</strong><br><span style="font-size:22px;font-weight:800;color:var(--violet);">B1 &rarr; B2</span></div>
+      </div>
+    </div>
+    <div class="footer"><span>Tip: Keep an eye on the live Score Tracker at the top right!</span><span>Slide 2 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 3: Part 1 Guide -->
+  <section class="slide">
+    <svg class="floral-corner tr" viewBox="0 0 180 180"><circle cx="135" cy="45" r="24" fill="#c084fc"/><circle cx="105" cy="60" r="18" fill="#e879f9"/><circle cx="130" cy="56" r="9" fill="#fde047"/></svg>
+    <div class="content-z">
+      <span class="pill">Part 1 &bull; Short Texts (Q1–Q8)</span>
+      <h2>
+        <span>How to Ace Short Texts</span>
+        <div class="audio-bar">
+          <div class="eq-bars" id="eq-p1"><span></span><span></span><span></span></div>
+          <button class="audio-btn" onclick="speakText('Part One tests short everyday texts such as notices, emails, advertisements, and text messages. First, identify the purpose of the text. Second, eliminate wrong options with extreme words. Third, match the exact meaning, not just repeated words.', 'eq-p1')">&#9654; Audio Tip</button>
+          <button class="audio-btn stop" onclick="stopSpeech()">&#9632;</button>
+        </div>
+      </h2>
+      <div class="cols-3">
+        <div class="card">
+          <h3>1. Spot the Purpose</h3>
+          <p style="font-size:14px;line-height:1.5;">Ask: Is the writer <em>warning</em>, <em>inviting</em>, <em>reminding</em>, <em>advertising</em>, or <em>apologising</em>?</p>
+        </div>
+        <div class="card">
+          <h3>2. Watch Synonyms</h3>
+          <p style="font-size:14px;line-height:1.5;">SPM rarely copies exact words! Look for paraphrases like <em>"no charge"</em> = <strong>free</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>3. Trap Check</h3>
+          <p style="font-size:14px;line-height:1.5;">Beware of words like <em>only, never, must, all</em>. Check whether the text truly supports them.</p>
+        </div>
+      </div>
+      <div class="card soft" style="margin-top:16px; flex:0;">
+        <h3>Visual Preview of Text Types in Part 1</h3>
+        <div style="display:flex; justify-content:space-around; align-items:center; margin-top:8px;">
+          <div style="text-align:center;font-size:13px;"><strong>Notice Board</strong><br><span style="color:var(--muted);">Rules &amp; events</span></div>
+          <div style="text-align:center;font-size:13px;"><strong>Text / WhatsApp</strong><br><span style="color:var(--muted);">Plans &amp; requests</span></div>
+          <div style="text-align:center;font-size:13px;"><strong>Store Sign / Ad</strong><br><span style="color:var(--muted);">Offers &amp; conditions</span></div>
+          <div style="text-align:center;font-size:13px;"><strong>Mini Email</strong><br><span style="color:var(--muted);">Updates &amp; apologies</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Click "Audio Tip" to hear the teacher’s voice guide!</span><span>Slide 3 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 4: Part 1 Practice (Q1 & Q2) -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 1 &bull; Interactive Practice (Q1 &amp; Q2)</span>
+      <h2>
+        <span>Read the Visual Notices &amp; Answer</span>
+        <div class="audio-bar">
+          <div class="eq-bars" id="eq-q12"><span></span><span></span><span></span></div>
+          <button class="audio-btn" onclick="speakText('Notice one: Lavender Cafe Weekend Promo. Buy any two iced lattes and get one lavender croissant free! Offer valid only on Saturdays and Sundays before 3 p.m. Message two from Aina to Maya: Hey Maya, the robotics meeting is moved to the Innovation Lab instead of Room 4B. Please bring your charger—mine broke yesterday!', 'eq-q12')">&#9654; Read Texts</button>
+          <button class="audio-btn stop" onclick="stopSpeech()">&#9632;</button>
+        </div>
+      </h2>
+      <div class="cols">
+        <div class="card">
+          <!-- Illustrated Café Sign SVG -->
+          <div style="background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px;">
+            <div style="font-size:11px;letter-spacing:0.12em;color:#fde68a;font-weight:700;">LAVENDER CAFÉ</div>
+            <div style="font-size:17px;font-weight:800;font-family:Georgia,serif;">Weekend Sweet Deal</div>
+            <div style="font-size:12.5px;margin-top:4px;">Buy 2 iced lattes, get <strong>1 croissant FREE</strong>!<br><em>Sat &amp; Sun only, before 3:00 p.m.</em></div>
+          </div>
+          <p style="font-size:13.5px;font-weight:700;margin-bottom:6px;">Q1. Customers can receive a free croissant if they:</p>
+          <button class="opt-btn" onclick="answerMCQ(this,'q1',false,'Wrong — the offer is only on weekends, not weekdays.')">A. order two iced lattes on a Monday morning.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q1',true,'Correct! Two iced lattes on Sunday at 2 p.m. meets both the day and time conditions.')">B. buy two iced lattes on Sunday at 2:00 p.m.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q1',false,'Wrong — 4:00 p.m. is after the 3:00 p.m. cutoff.')">C. visit the café on Saturday at 4:00 p.m.</button>
+          <div class="feedback" id="fb-q1"></div>
+        </div>
+        <div class="card">
+          <!-- Illustrated Phone Chat SVG -->
+          <div style="background:#f3e8ff;border:2px solid #c084fc;border-radius:14px;padding:10px 12px;margin-bottom:10px;">
+            <div style="font-size:11px;font-weight:800;color:#6d28d9;margin-bottom:5px;">&#128241; Aina &rarr; Maya (09:15 AM)</div>
+            <div style="background:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.42;">
+              Hey Maya! The robotics meeting has been moved to the <strong>Innovation Lab</strong> instead of Room 4B. Please bring your charger—mine broke yesterday!
+            </div>
+          </div>
+          <p style="font-size:13.5px;font-weight:700;margin-bottom:6px;">Q2. Why did Aina send this message to Maya?</p>
+          <button class="opt-btn" onclick="answerMCQ(this,'q2',false,'Wrong — the meeting is not cancelled, only moved.')">A. To cancel the robotics meeting completely.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q2',false,'Wrong — Aina broke her own charger, not Maya’s.')">B. To tell Maya that her charger is broken.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q2',true,'Correct! She informs Maya of the new venue and asks her to bring a charger.')">C. To share a venue change and ask for a charger.</button>
+          <div class="feedback" id="fb-q2"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Part 1 Practice &bull; 2 Questions</span><span>Slide 4 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 5: Part 1 Practice (Q3) + Visual Poster -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 1 &bull; Interactive Practice (Q3)</span>
+      <h2><span>School Event Poster</span></h2>
+      <div class="cols-55">
+        <div class="card" style="display:flex;align-items:center;justify-content:center;background:#faf5ff;">
+          <svg viewBox="0 0 420 260" width="100%" style="max-height:310px;border-radius:12px;">
+            <rect width="420" height="260" rx="14" fill="#4a1d6b"/>
+            <circle cx="370" cy="48" r="55" fill="#c084fc" opacity="0.25"/>
+            <circle cx="48" cy="220" r="65" fill="#e879f9" opacity="0.2"/>
+            <text x="210" y="42" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="bold" letter-spacing="2">SMK SERI MELATI PRESENTS</text>
+            <text x="210" y="84" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="30" font-weight="bold">Bloom &amp; Read Fest</text>
+            <rect x="65" y="106" width="290" height="2" fill="#d8b4fe"/>
+            <text x="210" y="138" text-anchor="middle" fill="#f3e8ff" font-size="15">Bring 2 pre-loved books to enter for FREE!</text>
+            <text x="210" y="166" text-anchor="middle" fill="#e9d5ff" font-size="13.5">(Otherwise, RM5 entrance fee applies at the door.)</text>
+            <rect x="85" y="188" width="250" height="44" rx="10" fill="#7e22ce" stroke="#e9d5ff"/>
+            <text x="210" y="215" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="bold">15 May &bull; 9 a.m.–2 p.m. &bull; School Hall</text>
+          </svg>
+        </div>
+        <div class="card">
+          <h3>Q3. Which statement is TRUE about the event?</h3>
+          <button class="opt-btn" onclick="answerMCQ(this,'q3',false,'Wrong — you only pay RM5 if you do NOT bring two books.')">A. Every student must pay RM5 and bring two books.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q3',true,'Correct! Bringing two pre-loved books waives the RM5 entrance fee.')">B. Students who donate two used books enter at no cost.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q3',false,'Wrong — the festival runs until 2 p.m., not overnight.')">C. The book festival takes place in the evening.</button>
+          <div class="feedback" id="fb-q3"></div>
+          <div style="margin-top:12px;font-size:12.5px;color:var(--muted);">
+            <strong>Key Paraphrase:</strong> <em>"pre-loved books"</em> = used books &nbsp;|&nbsp; <em>"FREE"</em> = at no cost
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Notice how SPM paraphrases poster wording!</span><span>Slide 5 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 6: Part 2 Cloze Passage -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 2 &bull; Cloze Passage (Q4–Q8)</span>
+      <h2>
+        <span>Fill in the Blanks (Grammar &amp; Vocabulary)</span>
+        <div class="audio-bar">
+          <div class="eq-bars" id="eq-p2"><span></span><span></span><span></span></div>
+          <button class="audio-btn" onclick="speakText('Last Sunday, our school environmental club planted forty lavender bushes along the garden walkway. Although the weather was hot, everyone worked together enthusiastically. By noon, we had finished planting all the seedlings and felt proud of our teamwork. In addition, the headmistress promised to sponsor new benches so students could relax outdoors during recess.', 'eq-p2')">&#9654; Audio</button>
+          <button class="audio-btn stop" onclick="stopSpeech()">&#9632;</button>
+        </div>
+      </h2>
+      <div class="card" style="font-size:15px; line-height:2.05;">
+        Last Sunday, our school environmental club
+        <select class="cloze-select" id="cl1"><option value="">(4) Choose...</option><option value="plant">plant</option><option value="planted">planted</option><option value="planting">planting</option><option value="plants">plants</option></select>
+        forty lavender bushes along the garden walkway.
+        <select class="cloze-select" id="cl2"><option value="">(5) Choose...</option><option value="Because">Because</option><option value="Although">Although</option><option value="Therefore">Therefore</option><option value="Unless">Unless</option></select>
+        the weather was hot, everyone worked together enthusiastically. By noon, we had finished
+        <select class="cloze-select" id="cl3"><option value="">(6) Choose...</option><option value="plant">plant</option><option value="planted">planted</option><option value="planting">planting</option><option value="to plant">to plant</option></select>
+        all the seedlings and felt proud
+        <select class="cloze-select" id="cl4"><option value="">(7) Choose...</option><option value="of">of</option><option value="at">at</option><option value="with">with</option><option value="for">for</option></select>
+        our teamwork.
+        <select class="cloze-select" id="cl5"><option value="">(8) Choose...</option><option value="However">However</option><option value="In addition">In addition</option><option value="Instead">Instead</option><option value="Despite">Despite</option></select>,
+        the headmistress promised to sponsor new benches so students could relax outdoors during recess.
+      </div>
+      <div style="margin-top:12px; display:flex; align-items:center; gap:14px;">
+        <button class="btn-primary" onclick="checkCloze()">Check My Cloze Answers</button>
+        <span id="clozeResult" style="font-size:14px; font-weight:700; color:var(--plum);"></span>
+      </div>
+      <div class="feedback" id="fb-cloze" style="margin-top:10px;"></div>
+    </div>
+    <div class="footer"><span>Grammar focus: Past tense, contrast connector, gerund (-ing), preposition, additive connector</span><span>Slide 6 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 7: Part 3 Reading Passage (With Audio!) -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 3 &bull; Longer Reading Text</span>
+      <h2>
+        <span>Read &amp; Listen: "The Midnight Garden"</span>
+        <div class="audio-bar">
+          <div class="eq-bars" id="eq-p3"><span></span><span></span><span></span></div>
+          <select class="voice-select" id="voicePicker" title="Choose a voice"></select>
+          <button class="audio-btn" onclick="speakPassage3()">&#9654; Soulful Audio</button>
+          <button class="audio-btn stop" onclick="stopSpeech()">&#9632;</button>
+        </div>
+      </h2>
+      <div class="cols-55">
+        <div class="card scroll" id="p3Text" style="font-size:14px; line-height:1.68;">
+          <p style="margin-bottom:10px;">When Farah moved to her grandmother’s quiet hillside town, she expected boring evenings with nothing to do. Her phone barely caught a signal, and the nearest mall was an hour away. One dusk, however, she noticed a faint purple glow behind the old wooden fence.</p>
+          <p style="margin-bottom:10px;">Curious, she pushed open the gate and discovered a terraced garden filled with lavender, rosemary, and jasmine. Her grandmother smiled from the porch. “My neighbour and I planted it twenty years ago,” she explained. “Whenever life felt overwhelming, we came here to breathe and reset.”</p>
+          <p>Over the next few weeks, Farah traded late-night scrolling for watering cans and pruning shears. Surprisingly, her sleep improved and her exam revision became far sharper. By the end of the holiday, Farah realised that the calm she had been searching for was never inside a screen—it had been blooming quietly right outside the back door.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+          <svg viewBox="0 0 260 220" width="100%" style="max-height:220px;">
+            <rect width="260" height="220" rx="14" fill="url(#nightGrad)"/>
+            <defs><linearGradient id="nightGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs>
+            <circle cx="205" cy="48" r="24" fill="#fef08a"/>
+            <circle cx="214" cy="43" r="20" fill="#3a1772"/>
+            <!-- Wooden fence -->
+            <rect x="0" y="138" width="260" height="82" fill="#3b0764"/>
+            <g fill="#581c87" stroke="#c084fc" stroke-width="1">
+              <rect x="18" y="112" width="18" height="44" rx="4"/><rect x="44" y="112" width="18" height="44" rx="4"/>
+              <rect x="70" y="112" width="18" height="44" rx="4"/><rect x="172" y="112" width="18" height="44" rx="4"/>
+              <rect x="198" y="112" width="18" height="44" rx="4"/><rect x="224" y="112" width="18" height="44" rx="4"/>
+            </g>
+            <!-- Glowing lavender stalks -->
+            <g stroke="#a78bfa" stroke-width="3">
+              <line x1="95" y1="195" x2="95" y2="132"/><line x1="118" y1="198" x2="122" y2="120"/>
+              <line x1="142" y1="198" x2="138" y2="124"/><line x1="164" y1="195" x2="164" y2="134"/>
+            </g>
+            <g fill="#f5d0fe">
+              <circle cx="95" cy="132" r="9"/><circle cx="122" cy="120" r="11"/>
+              <circle cx="138" cy="124" r="10"/><circle cx="164" cy="134" r="8"/>
+            </g>
+            <circle cx="62" cy="86" r="3" fill="#fde68a"/><circle cx="110" cy="62" r="2.5" fill="#fff"/>
+            <circle cx="152" cy="78" r="2.5" fill="#fde68a"/><circle cx="44" cy="52" r="2" fill="#fff"/>
+          </svg>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">Listen carefully—then answer Q9–Q11 on the next slide!</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Part 3 Tip: Skim paragraphs for the main shift in Farah’s attitude</span><span>Slide 7 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 8: Part 3 Questions (Q9–Q11) -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 3 &bull; Comprehension Questions (Q9–Q11)</span>
+      <h2><span>Answer Based on "The Midnight Garden"</span></h2>
+      <div class="cols-3">
+        <div class="card">
+          <h3>Q9. Why did Farah expect boring evenings at first?</h3>
+          <button class="opt-btn" onclick="answerMCQ(this,'q9',false,'Not mentioned in the text.')">A. Her grandmother had no garden.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q9',true,'Correct! Paragraph 1 mentions weak phone signal and the mall being far away.')">B. There was weak signal and no nearby mall.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q9',false,'Wrong — she was on holiday, not punished.')">C. She was forbidden from leaving the house.</button>
+          <div class="feedback" id="fb-q9"></div>
+        </div>
+        <div class="card">
+          <h3>Q10. What does "overwhelming" (para 2) mean?</h3>
+          <button class="opt-btn" onclick="answerMCQ(this,'q10',false,'Wrong — opposite meaning.')">A. Very exciting and easy</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q10',true,'Correct! Too stressful or hard to handle — which is why they went there to breathe and reset.')">B. Stressful and too much to handle</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q10',false,'Wrong — not related to silence.')">C. Completely silent and empty</button>
+          <div class="feedback" id="fb-q10"></div>
+        </div>
+        <div class="card">
+          <h3>Q11. What is the main lesson Farah learnt?</h3>
+          <button class="opt-btn" onclick="answerMCQ(this,'q11',false,'Wrong — she stopped relying on screens for calm.')">A. Screens help people sleep better.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q11',false,'Wrong — she appreciated the town by the end.')">B. Small towns are always unpleasant.</button>
+          <button class="opt-btn" onclick="answerMCQ(this,'q11',true,'Correct! Real peace came from nature and offline routines, not her phone.')">C. Peace can be found offline in nature.</button>
+          <div class="feedback" id="fb-q11"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Notice how SPM mixes literal, vocabulary, and inference questions!</span><span>Slide 8 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 9: Part 4 Gapped Text -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 4 &bull; Gapped Text (Q12–Q13)</span>
+      <h2><span>Click a Sentence, Then Click a Gap!</span></h2>
+      <div class="cols-55">
+        <div class="card" style="font-size:14.2px; line-height:1.8;">
+          <p style="margin-bottom:10px;">
+            Many students believe that taking short breaks wastes valuable study time.
+            <span class="gap-box" id="gap1" onclick="placeGap(1)">[ Gap 12 ]</span>
+            When you step away from your desk for five minutes, your brain actually organises what you have just read.
+          </p>
+          <p>
+            Try setting a timer for twenty-five minutes of focused revision.
+            <span class="gap-box" id="gap2" onclick="placeGap(2)">[ Gap 13 ]</span>
+            After four rounds, reward yourself with a longer fifteen-minute stretch or a warm cup of tea.
+          </p>
+          <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+            <button class="btn-primary" onclick="checkGaps()">Check Gaps</button>
+            <span id="gapResult" style="font-size:13.5px;font-weight:700;color:var(--plum);"></span>
+          </div>
+        </div>
+        <div class="card soft">
+          <h3>Sentence Choices (1 Distractor!)</h3>
+          <button class="sent-chip" data-val="A" onclick="selectSent(this)"><strong>A.</strong> However, research shows that brief pauses boost memory.</button>
+          <button class="sent-chip" data-val="B" onclick="selectSent(this)"><strong>B.</strong> Once it rings, stand up and walk away from your notes.</button>
+          <button class="sent-chip" data-val="C" onclick="selectSent(this)"><strong>C.</strong> Therefore, most students avoid buying study timers.</button>
+          <div class="feedback" id="fb-gaps" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Tip: Match connectors ("However", "Once it rings") to the surrounding sentences!</span><span>Slide 9 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 10: Part 5 Matching -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Part 5 &bull; Matching &amp; Info Transfer (Q14–Q16)</span>
+      <h2><span>Read the Mini Profiles &amp; Complete</span></h2>
+      <div class="cols-3" style="flex:0; margin-bottom:10px;">
+        <div class="card soft" style="padding:10px 13px;font-size:12.5px;"><strong>A — Hana</strong><br>Loves photography and painting. Runs an online art journal every weekend.</div>
+        <div class="card soft" style="padding:10px 13px;font-size:12.5px;"><strong>B — Daniel</strong><br>Passionate about coding. Built a timetable app that helps 200 students revise.</div>
+        <div class="card soft" style="padding:10px 13px;font-size:12.5px;"><strong>C — Mei Ling</strong><br>Volunteers at an animal shelter and organises charity bake sales.</div>
+      </div>
+      <div class="card" style="font-size:13.8px; line-height:1.95;">
+        <p><strong>Q14.</strong> Which student created a useful digital tool for schoolmates? &nbsp;
+          <select class="cloze-select" id="m1"><option value="">Choose</option><option value="A">A — Hana</option><option value="B">B — Daniel</option><option value="C">C — Mei Ling</option></select>
+        </p>
+        <p><strong>Q15.</strong> Who supports animals and raises funds for good causes? &nbsp;
+          <select class="cloze-select" id="m2"><option value="">Choose</option><option value="A">A — Hana</option><option value="B">B — Daniel</option><option value="C">C — Mei Ling</option></select>
+        </p>
+        <p><strong>Q16.</strong> Complete with <em>ONE word</em> from Hana’s profile: Hana runs an online art <input class="blank-input" id="m3" placeholder="type 1 word..."> every weekend.</p>
+        <div style="margin-top:10px; display:flex; align-items:center; gap:12px;">
+          <button class="btn-primary" onclick="checkPart5()">Check Part 5</button>
+          <span id="p5Result" style="font-size:13.5px;font-weight:700;color:var(--plum);"></span>
+        </div>
+        <div class="feedback" id="fb-p5"></div>
+      </div>
+    </div>
+    <div class="footer"><span>Part 5 Rule: Copy the exact word spelling from the passage!</span><span>Slide 10 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 11: Exam Time Management -->
+  <section class="slide">
+    <div class="content-z">
+      <span class="pill">Exam Strategy</span>
+      <h2><span>90-Minute Paper 1 Time Plan</span></h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Suggested Pacing</h3>
+          <table>
+            <tr><th>Part</th><th>Minutes</th></tr>
+            <tr><td>Part 1 (Q1–Q8)</td><td><strong>12 min</strong></td></tr>
+            <tr><td>Part 2 (Q9–Q18)</td><td><strong>15 min</strong></td></tr>
+            <tr><td>Part 3 (Q19–Q26)</td><td><strong>25 min</strong></td></tr>
+            <tr><td>Part 4 (Q27–Q32)</td><td><strong>18 min</strong></td></tr>
+            <tr><td>Part 5 (Q33–Q40)</td><td><strong>15 min</strong></td></tr>
+            <tr><td>Check answers &amp; shade OMR</td><td><strong>5 min</strong></td></tr>
+          </table>
+        </div>
+        <div class="card soft">
+          <h3>Golden Rules for Paper 1</h3>
+          <ul style="padding-left:20px;font-size:14.5px;line-height:1.7;">
+            <li>Never leave any MCQ blank — guess wisely if unsure.</li>
+            <li>Underline <strong>keywords</strong> before reading long texts.</li>
+            <li>In Part 4, always check <strong>pronouns</strong> (<em>it, they, this</em>).</li>
+            <li>In Part 5, spell words <strong>100% accurately</strong> from the text.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Smart pacing keeps you calm under exam pressure</span><span>Slide 11 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 12: Final Score Summary -->
+  <section class="slide">
+    <div class="content-z" style="justify-content:center;align-items:center;text-align:center;">
+      <span class="pill">Course Complete</span>
+      <h2 style="justify-content:center;border:none;font-size:34px;"><span>Your Interactive Score Card</span></h2>
+      <div class="card" style="width:min(540px,90%);padding:26px;">
+        <div id="finalScoreNum" style="font-size:52px;font-weight:900;color:var(--violet);font-family:Georgia,serif;">0 / 16</div>
+        <p id="finalScoreMsg" style="font-size:16px;color:var(--muted);margin:10px 0 18px;">Answer all interactive questions on Slides 4–10 to unlock your feedback!</p>
+        <button class="btn-primary" onclick="location.reload()">&#8635; Reset Entire Course</button>
+      </div>
+    </div>
+    <div class="footer"><span>Well done for completing SPM Paper 1!</span><span>Slide 12 / 13</span></div>
+  </section>
+
+  <!-- SLIDE 13: Closing -->
+  <section class="slide cover">
+    <div class="cover-grid" style="grid-template-columns:1fr;text-align:center;">
+      <div>
+        <span class="pill">Keep Blooming &bull; SPM English 1119/1</span>
+        <h1>You Are Ready for<br>Paper 1 Success!</h1>
+        <p style="margin:0 auto 18px;">Practise one timed paper every week, build your synonym notebook, and trust your reading instincts.</p>
+        <div class="tag-row" style="justify-content:center;">
+          <div class="cover-tag"><strong>Next step:</strong> Paper 2 Writing (1119/2)</div>
+          <div class="cover-tag"><strong>Tip:</strong> Replay the audio slides for listening confidence</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Created for SPM English Learners &bull; Floral Purple Edition</span><span>Slide 13 / 13</span></div>
+  </section>
+
+  <div class="progress" id="progress"></div>
+</div>
+
+<div class="controls">
+  <span>Use <strong>&larr; / &rarr;</strong> to navigate &bull; Interactive audio works best in Chrome/Edge</span>
+  <div>
+    <button onclick="prevSlide()">&larr; Prev</button>
+    <button onclick="nextSlide()">Next &rarr;</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  let cur = 0;
+  const scores = {}; // questionKey -> 0 or 1
+  const TOTAL_Q = 16;
+
+  // Floating floral petals on cover
+  const petalsLayer = document.getElementById('petalsLayer');
+  const petalColors = ['#f5d0fe', '#e879f9', '#d8b4fe', '#c084fc', '#fde68a'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal-float';
+    p.style.left = (Math.random() * 98) + '%';
+    p.style.top = (-Math.random() * 60) + 'px';
+    p.style.animationDuration = (7 + Math.random() * 7) + 's';
+    p.style.animationDelay = (Math.random() * 6) + 's';
+    const sz = 14 + Math.random() * 14;
+    const col = petalColors[i % petalColors.length];
+    p.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="M12 2 C18 7, 21 14, 12 22 C3 14, 6 7, 12 2 Z" fill="${col}"/></svg>`;
+    petalsLayer.appendChild(p);
+  }
+
+  function updateScore() {
+    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    document.getElementById('scoreBadge').textContent = `Score: ${total} / ${TOTAL_Q}`;
+    document.getElementById('finalScoreNum').textContent = `${total} / ${TOTAL_Q}`;
+    const msg = document.getElementById('finalScoreMsg');
+    if (total === TOTAL_Q) msg.textContent = 'Outstanding! Full marks — CEFR B2+ level!';
+    else if (total >= 12) msg.textContent = 'Great work! You are well prepared for SPM Paper 1.';
+    else if (total >= 7) msg.textContent = 'Good progress! Review the purple explanations and try again.';
+    else msg.textContent = 'Keep practising — replay the audio and recheck keywords!';
+  }
+
+  function showSlide(n) {
+    stopSpeech();
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+    if (cur === 11) updateScore();
+  }
+  function nextSlide() { showSlide(cur + 1); }
+  function prevSlide() { showSlide(cur - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+  });
+
+  // Expressive, Soulful Web Speech API Engine (Neural Voice Priority + Intonation Pacing)
+  let availableVoices = [];
+  let speechSessionId = 0;
+  let pauseTimer = null;
+
+  function pickBestVoice() {
+    if (!availableVoices.length) return null;
+    const picker = document.getElementById('voicePicker');
+    if (picker && picker.value) {
+      const chosen = availableVoices.find(v => v.name === picker.value);
+      if (chosen) return chosen;
+    }
+    const preferred = [
+      'Aria Online', 'Sonia Online', 'Libby Online', 'Jenny Online',
+      'Emma Online', 'Ava Online', 'Google UK English Female',
+      'Samantha', 'Karen', 'Moira', 'Tessa', 'Serena'
+    ];
+    for (const kw of preferred) {
+      const found = availableVoices.find(v => v.name.includes(kw));
+      if (found) return found;
+    }
+    return availableVoices.find(v => v.lang.startsWith('en-GB'))
+      || availableVoices.find(v => v.lang.startsWith('en'))
+      || availableVoices[0];
+  }
+
+  function populateVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const all = window.speechSynthesis.getVoices();
+    availableVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (!availableVoices.length) availableVoices = all;
+    const picker = document.getElementById('voicePicker');
+    if (!picker || !availableVoices.length) return;
+    const best = pickBestVoice();
+    picker.innerHTML = availableVoices.map(v => {
+      const label = v.name.replace(/Microsoft |Online \(Natural\) - |English /g, '').slice(0, 26);
+      const sel = best && v.name === best.name ? 'selected' : '';
+      return `<option value="${v.name}" ${sel}>${label}</option>`;
+    }).join('');
+  }
+  if ('speechSynthesis' in window) {
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  function stopSpeech() {
+    speechSessionId++;
+    if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.querySelectorAll('.eq-bars').forEach(el => el.classList.remove('playing'));
+    document.querySelectorAll('.spoken-sent').forEach(el => el.classList.remove('now-speaking'));
+  }
+
+  function speakQueue(segments, eqId) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) {
+      alert('Your browser does not support built-in audio speech. Please open in Chrome or Edge.');
+      return;
+    }
+    const mySession = speechSessionId;
+    const eq = document.getElementById(eqId);
+    const voice = pickBestVoice();
+    let idx = 0;
+
+    if (eq) eq.classList.add('playing');
+
+    function playNext() {
+      if (mySession !== speechSessionId) return;
+      if (idx >= segments.length) {
+        if (eq) eq.classList.remove('playing');
+        document.querySelectorAll('.spoken-sent').forEach(el => el.classList.remove('now-speaking'));
+        return;
+      }
+      const seg = segments[idx++];
+      if (seg.el) {
+        document.querySelectorAll('.spoken-sent').forEach(el => el.classList.remove('now-speaking'));
+        seg.el.classList.add('now-speaking');
+      }
+      const u = new SpeechSynthesisUtterance(seg.text);
+      if (voice) u.voice = voice;
+      u.lang = (voice && voice.lang) ? voice.lang : 'en-GB';
+      u.rate = seg.rate ?? 0.89;
+      u.pitch = seg.pitch ?? 1.03;
+      u.volume = 1.0;
+
+      u.onend = () => {
+        if (mySession !== speechSessionId) return;
+        pauseTimer = setTimeout(playNext, seg.pause ?? 260);
+      };
+      u.onerror = () => {
+        if (mySession !== speechSessionId) return;
+        pauseTimer = setTimeout(playNext, 120);
+      };
+      window.speechSynthesis.speak(u);
+    }
+    playNext();
+  }
+
+  function speakText(text, eqId) {
+    const parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+    const segments = parts.map((raw, i) => {
+      const s = raw.trim();
+      let rate = 0.89, pitch = 1.03, pause = 280;
+      if (s.includes('“') || s.includes('"')) { rate = 0.85; pitch = 1.07; pause = 340; }
+      if (s.endsWith('?')) { pitch = 1.11; pause = 360; }
+      if (s.endsWith('!')) { rate = 0.94; pitch = 1.09; pause = 320; }
+      if (i === parts.length - 1) { rate = 0.84; pitch = 0.99; pause = 150; }
+      return { text: s, rate, pitch, pause };
+    }).filter(x => x.text.length > 0);
+    speakQueue(segments, eqId);
+  }
+
+  // Prepare Slide 7 story with sentence-level live highlighting
+  (function wrapStorySentences() {
+    const box = document.getElementById('p3Text');
+    if (!box) return;
+    box.querySelectorAll('p').forEach(p => {
+      const sentences = p.innerText.match(/[^.!?]+[.!?]+[”"]?|[^.!?]+$/g) || [p.innerText];
+      p.innerHTML = sentences.map(s => `<span class="spoken-sent">${s.trim()}</span>`).join(' ');
+    });
+  })();
+
+  function speakPassage3() {
+    const spans = Array.from(document.querySelectorAll('#p3Text .spoken-sent'));
+    const segments = spans.map((el, i) => {
+      const s = el.innerText.trim();
+      let rate = 0.87, pitch = 1.02, pause = 320;
+      // Gentle expressive phrasing: dialogue warmer & softer, final line reflective
+      if (s.includes('“') || s.includes('”')) { rate = 0.83; pitch = 1.08; pause = 380; }
+      if (s.includes('faint purple glow') || s.includes('terraced garden')) { rate = 0.84; pitch = 1.05; pause = 400; }
+      if (i === spans.length - 1) { rate = 0.81; pitch = 0.98; pause = 200; }
+      return { text: s, el, rate, pitch, pause };
+    });
+    speakQueue(segments, 'eq-p3');
+  }
+
+  // MCQ checker (Q1–Q3, Q9–Q11)
+  function answerMCQ(btn, qKey, isRight, explanation) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+    btn.classList.add(isRight ? 'correct' : 'wrong');
+    scores[qKey] = isRight ? 1 : 0;
+    const fb = document.getElementById('fb-' + qKey);
+    fb.textContent = explanation;
+    fb.className = 'feedback show ' + (isRight ? 'ok' : 'no');
+    updateScore();
+  }
+
+  // Part 2 Cloze (Q4–Q8)
+  function checkCloze() {
+    const ans = { cl1: 'planted', cl2: 'Although', cl3: 'planting', cl4: 'of', cl5: 'In addition' };
+    let right = 0;
+    Object.keys(ans).forEach((id, i) => {
+      const el = document.getElementById(id);
+      const ok = el.value === ans[id];
+      el.className = 'cloze-select ' + (ok ? 'ok' : 'no');
+      scores['cl' + (i + 4)] = ok ? 1 : 0;
+      if (ok) right++;
+    });
+    document.getElementById('clozeResult').textContent = `You got ${right} / 5!`;
+    const fb = document.getElementById('fb-cloze');
+    fb.innerHTML = '<strong>Answers:</strong> (4) planted &bull; (5) Although &bull; (6) planting &bull; (7) of &bull; (8) In addition';
+    fb.className = 'feedback show ' + (right === 5 ? 'ok' : 'no');
+    updateScore();
+  }
+
+  // Part 4 Gapped Text (Q12–Q13)
+  let selectedSent = null;
+  const gapValues = { 1: '', 2: '' };
+  function selectSent(btn) {
+    document.querySelectorAll('.sent-chip').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSent = btn.dataset.val;
+  }
+  function placeGap(num) {
+    if (!selectedSent) return;
+    gapValues[num] = selectedSent;
+    const g = document.getElementById('gap' + num);
+    g.textContent = `Sentence ${selectedSent}`;
+    g.classList.add('filled');
+    g.classList.remove('ok', 'no');
+  }
+  function checkGaps() {
+    const ok1 = gapValues[1] === 'A';
+    const ok2 = gapValues[2] === 'B';
+    document.getElementById('gap1').classList.add(ok1 ? 'ok' : 'no');
+    document.getElementById('gap2').classList.add(ok2 ? 'ok' : 'no');
+    scores['g12'] = ok1 ? 1 : 0;
+    scores['g13'] = ok2 ? 1 : 0;
+    document.getElementById('gapResult').textContent = `${(ok1?1:0)+(ok2?1:0)} / 2 correct`;
+    const fb = document.getElementById('fb-gaps');
+    fb.innerHTML = '<strong>Answers:</strong> Gap 12 = <strong>A</strong> (<em>However</em> contrasts "wastes time") &bull; Gap 13 = <strong>B</strong> (<em>Once it rings</em> links to "timer").';
+    fb.className = 'feedback show ' + (ok1 && ok2 ? 'ok' : 'no');
+    updateScore();
+  }
+
+  // Part 5 Matching & Info Transfer (Q14–Q16)
+  function checkPart5() {
+    const m1 = document.getElementById('m1');
+    const m2 = document.getElementById('m2');
+    const m3 = document.getElementById('m3');
+    const ok1 = m1.value === 'B';
+    const ok2 = m2.value === 'C';
+    const ok3 = m3.value.trim().toLowerCase() === 'journal';
+    m1.className = 'cloze-select ' + (ok1 ? 'ok' : 'no');
+    m2.className = 'cloze-select ' + (ok2 ? 'ok' : 'no');
+    m3.style.borderColor = ok3 ? '#059669' : '#be123c';
+    m3.style.background = ok3 ? '#d1fae5' : '#ffe4e6';
+    scores['p14'] = ok1 ? 1 : 0;
+    scores['p15'] = ok2 ? 1 : 0;
+    scores['p16'] = ok3 ? 1 : 0;
+    const sum = (ok1?1:0)+(ok2?1:0)+(ok3?1:0);
+    document.getElementById('p5Result').textContent = `${sum} / 3 correct`;
+    const fb = document.getElementById('fb-p5');
+    fb.innerHTML = '<strong>Answers:</strong> Q14 = <strong>B (Daniel)</strong> &bull; Q15 = <strong>C (Mei Ling)</strong> &bull; Q16 = <strong>journal</strong>';
+    fb.className = 'feedback show ' + (sum === 3 ? 'ok' : 'no');
+    updateScore();
+  }
+
+  showSlide(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPM Interactive Slides — Add Maths &amp; English</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 52%, #0f766e 100%);
+    color: #fff;
+    padding: 24px;
+  }
+  .wrap { max-width: 820px; width: 100%; text-align: center; }
+  h1 { font-family: Georgia, serif; font-size: 38px; margin-bottom: 10px; }
+  p.sub { color: #e9d5ff; font-size: 16px; margin-bottom: 30px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: #1e1b4b;
+    background: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    padding: 26px 24px;
+    text-align: left;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  a.card:hover { transform: translateY(-5px); box-shadow: 0 24px 54px rgba(0,0,0,0.36); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .tag.purple { background: #f3e8ff; color: #6d28d9; }
+  .tag.teal { background: #ccfbf1; color: #0f766e; }
+  a.card h2 { font-size: 21px; margin-bottom: 8px; }
+  a.card p { font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 14px; }
+  .go { font-weight: 700; font-size: 14px; color: #6d28d9; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>SPM Interactive Slides</h1>
+    <p class="sub">Self-contained, animated classroom presentations aligned with the KSSM syllabus.</p>
+    <div class="grid">
+      <a class="card" href="SPM_English_Paper1_Floral_Purple.html">
+        <span class="tag purple">English 1119/1 &bull; Floral Purple</span>
+        <h2>SPM English Paper 1</h2>
+        <p>Full interactive Reading &amp; Use of English course (Parts 1–5) with expressive audio read-aloud, visuals, and live score tracker.</p>
+        <span class="go">Open Presentation &rarr;</span>
+      </a>
+      <a class="card" href="Pilihatur_dan_Gabungan_SPM.html">
+        <span class="tag teal">Add Maths KSSM &bull; Bab 4</span>
+        <h2>Pilih Atur dan Gabungan</h2>
+        <p>24 animated slides from zero to SPM mastery, featuring diagrams, daily-life examples, interactive quizzes, and K1/N1 marking schemes.</p>
+        <span class="go">Open Presentation &rarr;</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

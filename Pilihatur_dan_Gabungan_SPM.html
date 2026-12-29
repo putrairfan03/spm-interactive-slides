@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik Tambahan SPM — Pilih Atur dan Gabungan (KSSM Tingkatan 5)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: #0f172a;
+    color: #1e293b;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .deck {
+    width: min(1180px, 96vw);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 40px 50px 48px;
+    position: relative;
+    flex-direction: column;
+    background-color: #fbfcff;
+    background-image:
+      radial-gradient(#c7d2fe 1px, transparent 1px),
+      radial-gradient(circle at 96% 12%, rgba(79,70,229,0.07) 0%, transparent 32%),
+      radial-gradient(circle at 4% 94%, rgba(13,148,136,0.08) 0%, transparent 32%);
+    background-size: 24px 24px, 100% 100%, 100% 100%;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #4f46e5, #0d9488, #f59e0b, #ec4899);
+    z-index: 2;
+  }
+  .slide::after {
+    content: "n!   ⁿPᵣ   ⁿCᵣ";
+    position: absolute;
+    right: 26px;
+    bottom: 30px;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: 800;
+    color: rgba(79, 70, 229, 0.045);
+    pointer-events: none;
+    letter-spacing: 0.08em;
+  }
+  .slide.active { display: flex; animation: slideFade 0.28s ease; }
+  @keyframes slideFade {
+    from { opacity: 0.25; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide.cover {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(251,191,36,0.22) 0%, transparent 34%),
+      radial-gradient(circle at 86% 78%, rgba(45,212,191,0.24) 0%, transparent 38%),
+      linear-gradient(135deg, #1e1b4b 0%, #3730a3 52%, #0f766e 100%);
+    color: #ffffff;
+    justify-content: center;
+  }
+  .slide.cover::before, .slide.section::before, .slide.section-green::before { display: none; }
+  .slide.cover::after, .slide.section::after, .slide.section-green::after { display: none; }
+  .cover-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-visual {
+    background: rgba(255,255,255,0.10);
+    border: 1.5px solid rgba(255,255,255,0.24);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  }
+  .cover-mini-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fde68a;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .cover-tiles {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .ctile {
+    width: 46px; height: 48px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    animation: floatTile 3.4s ease-in-out infinite;
+  }
+  .ctile.c1 { background: #fbbf24; color: #78350f; animation-delay: 0s; }
+  .ctile.c2 { background: #34d399; color: #064e3b; animation-delay: 0.4s; }
+  .ctile.c3 { background: #f472b6; color: #831843; animation-delay: 0.8s; }
+  .ctile.c4 { background: #60a5fa; color: #1e3a8a; animation-delay: 1.2s; }
+  @keyframes floatTile {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+  }
+  .cover-eq-chip {
+    background: rgba(15,23,42,0.34);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 16.5px;
+    color: #f8fafc;
+    margin-top: 8px;
+  }
+  .float-sym {
+    position: absolute;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-weight: 800;
+    color: rgba(255,255,255,0.09);
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    animation: drift 6s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .slide.section {
+    background:
+      radial-gradient(circle at 82% 28%, rgba(251,191,36,0.22) 0%, transparent 32%),
+      linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    color: #ffffff;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .slide.section-green {
+    background:
+      radial-gradient(circle at 80% 72%, rgba(253,224,71,0.18) 0%, transparent 34%),
+      linear-gradient(135deg, #064e3b 0%, #0d9488 100%);
+    color: #ffffff;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 99px;
+    background: #e0e7ff;
+    color: #3730a3;
+    margin-bottom: 10px;
+  }
+  .pill.amber { background: #fef3c7; color: #b45309; }
+  .pill.teal { background: #ccfbf1; color: #0f766e; }
+  .pill.rose { background: #ffe4e6; color: #be123c; }
+  .cover .pill, .section .pill, .section-green .pill {
+    background: rgba(255,255,255,0.18);
+    color: #f8fafc;
+  }
+  h1 { font-size: 46px; font-weight: 800; line-height: 1.12; margin-bottom: 12px; }
+  .cover p, .section p, .section-green p { font-size: 19px; color: #e2e8f0; max-width: 780px; line-height: 1.5; }
+  h2 {
+    font-size: 27px;
+    color: #1e1b4b;
+    margin-bottom: 14px;
+    padding-bottom: 7px;
+    border-bottom: 3px solid #4f46e5;
+    line-height: 1.2;
+  }
+  h2.teal-bar { border-bottom-color: #0d9488; color: #064e3b; }
+  h2.amber-bar { border-bottom-color: #d97706; color: #78350f; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; align-items: stretch; }
+  .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; flex: 1; align-items: stretch; }
+  .cols-64 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; flex: 1; align-items: center; }
+  .card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: 0 6px 18px rgba(30, 27, 75, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(30, 27, 75, 0.10);
+  }
+  .card.indigo { background: #eef2ff; border-color: #c7d2fe; }
+  .card.teal { background: #f0fdfa; border-color: #99f6e4; }
+  .card.amber { background: #fffbeb; border-color: #fde68a; }
+  .card.rose { background: #fff1f2; border-color: #fecdd3; }
+  .card h3 { font-size: 16.5px; color: #1e1b4b; margin-bottom: 7px; }
+  .card.teal h3 { color: #0f766e; }
+  .card.amber h3 { color: #b45309; }
+  .card.rose h3 { color: #be123c; }
+  .formula {
+    background: #eef2ff;
+    border-left: 5px solid #4f46e5;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 18px;
+    margin: 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 24px;
+    text-align: center;
+    color: #1e1b4b;
+  }
+  .formula.teal { background: #f0fdfa; border-left-color: #0d9488; color: #064e3b; }
+  .formula.sm { font-size: 20px; padding: 9px 14px; }
+  ul, ol { padding-left: 20px; font-size: 15.5px; line-height: 1.52; }
+  li { margin-bottom: 5px; }
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .step-num.teal { background: #0d9488; }
+  .step-num.amber { background: #d97706; }
+  .ans-box {
+    background: #ecfdf5;
+    border: 2px solid #10b981;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    color: #065f46;
+    font-size: 16px;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .slots {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .slot {
+    width: 72px;
+    height: 62px;
+    border: 2.5px solid #4f46e5;
+    border-radius: 10px;
+    background: #eef2ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 22px;
+    color: #1e1b4b;
+  }
+  .slot span { font-size: 10px; font-weight: 600; color: #475569; margin-top: 2px; }
+  .slot.fixed { background: #fef3c7; border-color: #d97706; color: #92400e; }
+  .slot.teal { background: #ccfbf1; border-color: #0d9488; color: #115e59; }
+  .times { font-size: 22px; font-weight: 800; color: #64748b; }
+  .tip {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 9px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #78350f;
+    margin-top: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 6px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; }
+  th { background: #1e1b4b; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .quiz-btn {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .quiz-btn:hover { background: #3730a3; }
+  .quiz-ans {
+    display: none;
+    margin-top: 8px;
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    padding: 8px 11px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    color: #065f46;
+  }
+  .quiz-ans.show { display: block; }
+  /* --- Animasi & Gaya Soalan SPM --- */
+  .spm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .mark-tag {
+    background: #be123c; color: #fff; font-weight: 800; font-size: 12.5px;
+    padding: 4px 11px; border-radius: 99px; white-space: nowrap;
+  }
+  .btn-anim {
+    background: #0d9488; color: #fff; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(13,148,136,0.28); transition: transform 0.15s;
+  }
+  .btn-anim:hover { background: #0f766e; transform: translateY(-1px); }
+  .btn-scheme {
+    background: #3730a3; color: #fff; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    margin-left: 6px;
+  }
+  .btn-scheme:hover { background: #312e81; }
+  .stage {
+    background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px;
+    padding: 14px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 185px; position: relative; overflow: hidden;
+  }
+  .tiles { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .tile {
+    width: 48px; height: 50px; border-radius: 10px; background: #eef2ff;
+    border: 2.5px solid #4f46e5; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; color: #1e1b4b; transition: all 0.45s cubic-bezier(.2,.8,.2,1);
+  }
+  .tile.vowel { background: #fef3c7; border-color: #d97706; color: #92400e; }
+  .tile.cons { background: #ccfbf1; border-color: #0d9488; color: #115e59; }
+  .tile.locked { background: #fee2e2; border-color: #dc2626; color: #991b1b; box-shadow: 0 0 0 4px rgba(220,38,38,0.18); transform: scale(1.06); }
+  .tile.glow { box-shadow: 0 0 0 5px rgba(79,70,229,0.28); transform: translateY(-6px) scale(1.08); }
+  .dot-person {
+    width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 800; color: #fff;
+    transition: all 0.45s ease; margin: 3px;
+  }
+  .dot-l { background: #2563eb; }
+  .dot-p { background: #db2777; }
+  .dot-bad { background: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,0.25); animation: shakeNo 0.45s ease; }
+  .scheme {
+    display: none; background: #f8fafc; border: 2px solid #4f46e5;
+    border-radius: 10px; padding: 12px 15px; font-size: 14px; line-height: 1.5;
+  }
+  .scheme.show { display: block; animation: popIn 0.3s ease; }
+  .scheme-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 5px 0; border-bottom: 1px dashed #cbd5e1;
+  }
+  .scheme-row:last-child { border-bottom: none; }
+  .mk {
+    flex-shrink: 0; font-size: 12px; font-weight: 800; padding: 2px 8px;
+    border-radius: 6px; color: #fff; background: #4f46e5;
+  }
+  .mk.n { background: #059669; }
+  .stage-msg { font-size: 13.5px; font-weight: 700; color: #334155; margin-top: 10px; text-align: center; min-height: 20px; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes shakeNo { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(72deg); } }
+  .footer {
+    position: absolute;
+    bottom: 12px;
+    left: 50px;
+    right: 50px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+  .cover .footer, .section .footer, .section-green .footer { color: rgba(255,255,255,0.72); }
+  .progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: #4f46e5;
+    transition: width 0.25s ease;
+  }
+  .controls {
+    width: min(1180px, 96vw);
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #cbd5e1;
+    font-size: 13px;
+  }
+  .controls button {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 6px;
+  }
+  .controls button:hover { background: #334155; }
+  .tags-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .cover-tag {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  @media print {
+    body { background: #fff; height: auto; overflow: visible; }
+    .controls { display: none; }
+    .deck { box-shadow: none; width: 100%; aspect-ratio: auto; }
+    .slide { display: flex !important; page-break-after: always; height: 100vh; }
+    .quiz-ans { display: block !important; }
+    .quiz-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: Cover -->
+  <section class="slide cover active">
+    <!-- Simbol Matematik Terapung Mengikut Tema -->
+    <div class="float-sym" style="top:34px; right:64px; font-size:90px;">n!</div>
+    <div class="float-sym" style="bottom:58px; left:42px; font-size:64px; animation-delay:1.2s;"><sup>n</sup>P<sub>r</sub></div>
+    <div class="float-sym" style="top:46%; left:47%; font-size:52px; animation-delay:2.1s;"><sup>n</sup>C<sub>r</sub></div>
+    <div class="float-sym" style="bottom:36px; right:36%; font-size:48px; animation-delay:0.7s;">(n&minus;1)!</div>
+
+    <div class="cover-layout">
+      <div>
+        <span class="pill">Matematik Tambahan SPM &bull; KSSM Tingkatan 5 &bull; Bab 4</span>
+        <h1>Pilih Atur dan<br>Gabungan</h1>
+        <p>Belajar dari sifar hingga mahir! Lengkap dengan gambar rajah visual, aplikasi kehidupan harian, animasi soalan SPM, dan skema pemarkahan K1/N1.</p>
+        <div class="tags-row">
+          <div class="cover-tag"><strong>4.1</strong> Pilih Atur (Susunan Penting)</div>
+          <div class="cover-tag"><strong>4.2</strong> Gabungan (Susunan Tak Penting)</div>
+          <div class="cover-tag"><strong>6 Soalan SPM</strong> + Animasi Visual</div>
+          <div class="cover-tag"><strong>Interaktif</strong> Kuiz Uji Minda Kelas</div>
+        </div>
+      </div>
+
+      <div class="cover-visual">
+        <div class="cover-mini-title">Visual Pantas: Pilih Atur vs Gabungan</div>
+        <div class="cover-tiles">
+          <div class="ctile c1">A</div>
+          <div class="ctile c2">B</div>
+          <div class="ctile c3">C</div>
+          <div class="ctile c4">1</div>
+        </div>
+        <div class="cover-eq-chip"><strong><sup>n</sup>P<sub>r</sub></strong> = n! / (n &minus; r)! <span style="font-size:12px;color:#fde68a;display:block;">Susun: AB &ne; BA</span></div>
+        <div class="cover-eq-chip"><strong><sup>n</sup>C<sub>r</sub></strong> = n! / [r!(n &minus; r)!] <span style="font-size:12px;color:#6ee7b7;display:block;">Pilih: AB = BA</span></div>
+        <div style="text-align:center; margin-top:12px; font-size:12.5px; color:#e2e8f0;">
+          Tekan <strong>&rarr;</strong> untuk mula belajar!
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Selaras Silibus KSSM Matematik Tambahan KPM</span><span>Slaid 1 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 2: Objektif & Peta Minda -->
+  <section class="slide">
+    <span class="pill">Pengenalan</span>
+    <h2>Apa Yang Kita Akan Pelajari Hari Ini?</h2>
+    <div class="cols">
+      <div class="card indigo">
+        <h3>4.1 Pilih Atur (Susunan PENTING)</h3>
+        <ul>
+          <li>Petua pendaraban &amp; gambar rajah pokok</li>
+          <li>Faktorial (<em>n</em>!) dengan cara mudah</li>
+          <li>Susunan <em>n</em> objek &amp; <em>r</em> daripada <em>n</em> objek (<sup><em>n</em></sup><em>P</em><sub><em>r</em></sub>)</li>
+          <li>Susunan dalam bulatan: (<em>n</em> &minus; 1)!</li>
+          <li>Susunan objek serupa / huruf berulang</li>
+          <li>Susunan bersyarat (format SPM)</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <h3>4.2 Gabungan (Susunan TAK PENTING)</h3>
+        <ul>
+          <li>Bezakan situasi Pilih Atur vs Gabungan</li>
+          <li>Rumus gabungan (<sup><em>n</em></sup><em>C</em><sub><em>r</em></sub>)</li>
+          <li>Kaitan antara <sup><em>n</em></sup><em>P</em><sub><em>r</em></sub> dengan <sup><em>n</em></sup><em>C</em><sub><em>r</em></sub></li>
+          <li>Gabungan bersyarat ("mesti ada", "sekurang-kurangnya")</li>
+          <li>Soalan latihan &amp; kuiz pantas SPM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><strong>Mesej Cikgu:</strong> Jangan hafal rumus dulu! Bila kita faham <em>cerita</em> di sebalik soalan, rumus jadi sangat senang.</div>
+    <div class="footer"><span>Objektif Pembelajaran KSSM Bab 4</span><span>Slaid 2 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 3: Hook Kehidupan Harian -->
+  <section class="slide">
+    <span class="pill amber">Mulakan Dari Zero!</span>
+    <h2>Di Mana Kita Guna Topik Ini Setiap Hari?</h2>
+    <div class="cols-3">
+      <div class="card indigo" style="text-align:center;">
+        <svg viewBox="0 0 120 82" width="110" height="75" style="margin:4px auto 8px;display:block;">
+          <rect x="20" y="34" width="80" height="42" rx="8" fill="#3730a3"/>
+          <path d="M36 34 V22 A24 24 0 0 1 84 22 V34" fill="none" stroke="#6366f1" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="44" cy="55" r="5" fill="#fef08a"/><circle cx="60" cy="55" r="5" fill="#fef08a"/><circle cx="76" cy="55" r="5" fill="#fef08a"/>
+        </svg>
+        <h3>Kata Laluan &amp; PIN ATM</h3>
+        <p style="font-size:14px;">Berapa banyak kombinasi nombor PIN 4 digit atau kata laluan telefon?</p>
+      </div>
+      <div class="card teal" style="text-align:center;">
+        <svg viewBox="0 0 120 82" width="110" height="75" style="margin:4px auto 8px;display:block;">
+          <rect x="10" y="24" width="100" height="36" rx="6" fill="#0f172a" stroke="#0d9488" stroke-width="3"/>
+          <text x="60" y="48" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="bold" font-size="16">WAB 1234</text>
+        </svg>
+        <h3>Nombor Plat Kereta</h3>
+        <p style="font-size:14px;">JPJ guna pengiraan pilih atur untuk tahu bila nombor siri akan habis!</p>
+      </div>
+      <div class="card amber" style="text-align:center;">
+        <svg viewBox="0 0 120 82" width="110" height="75" style="margin:4px auto 8px;display:block;">
+          <circle cx="32" cy="30" r="11" fill="#f59e0b"/><circle cx="60" cy="30" r="11" fill="#0d9488"/><circle cx="88" cy="30" r="11" fill="#4f46e5"/>
+          <path d="M18 68 C18 48, 46 48, 46 68" fill="#f59e0b"/><path d="M46 68 C46 48, 74 48, 74 68" fill="#0d9488"/><path d="M74 68 C74 48, 102 48, 102 68" fill="#4f46e5"/>
+        </svg>
+        <h3>Pasukan &amp; Jawatankuasa</h3>
+        <p style="font-size:14px;">Memilih 3 pemain wakil sekolah atau melantik Pengerusi &amp; Setiausaha.</p>
+      </div>
+    </div>
+    <div class="cols-3" style="margin-top:14px; flex:0;">
+      <div class="card" style="text-align:center; padding:11px;"><strong>Susunan Buku di Rak</strong><br><span style="font-size:13px;color:#475569;">Berapa cara susun buku teks?</span></div>
+      <div class="card" style="text-align:center; padding:11px;"><strong>Menu Makanan</strong><br><span style="font-size:13px;color:#475569;">Gabung lauk, air &amp; pencuci mulut</span></div>
+      <div class="card" style="text-align:center; padding:11px;"><strong>Kedudukan Meja Bulat</strong><br><span style="font-size:13px;color:#475569;">Susunan kerusi kenduri kahwin</span></div>
+    </div>
+    <div class="footer"><span>Aplikasi Kehidupan Harian</span><span>Slaid 3 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 4: Pembahagi Bahagian 4.1 -->
+  <section class="slide section">
+    <div class="float-sym" style="right:60px; top:70px; font-size:120px;"><sup>n</sup>P<sub>r</sub></div>
+    <div class="float-sym" style="right:140px; bottom:90px; font-size:74px; animation-delay:1s;">4! = 24</div>
+    <span class="pill">Subtopik 4.1</span>
+    <h1>Pilih Atur<br>(Permutations)</h1>
+    <p style="margin-top:10px;">Kata kunci emas: <strong>SUSUNAN ITU PENTING!</strong><br>Contoh: Nombor PIN <strong>1234</strong> &ne; <strong>4321</strong>. Jawatan <strong>Presiden: Ali, Naib: Abu</strong> &ne; <strong>Presiden: Abu, Naib: Ali</strong>.</p>
+    <div class="footer"><span>KSSM Matematik Tambahan Tingkatan 5 — 4.1 Pilih Atur</span><span>Slaid 4 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 5: Petua Pendaraban & Gambar Rajah Pokok -->
+  <section class="slide">
+    <span class="pill">4.1.1 Asas Pengiraan</span>
+    <h2>Petua Pendaraban (Gambar Rajah Pokok)</h2>
+    <p style="font-size:15.5px; margin-bottom:10px;"><strong>Situasi:</strong> Ali ada <strong>3 baju</strong> (Merah, Biru, Hijau) dan <strong>2 seluar</strong> (Hitam, Kelabu). Berapa pasang pakaian berbeza boleh Ali pakai?</p>
+    <div class="cols-64">
+      <div class="card" style="display:flex; justify-content:center; align-items:center;">
+        <svg viewBox="0 0 430 250" width="100%" style="max-height:260px;">
+          <circle cx="38" cy="125" r="14" fill="#1e1b4b"/>
+          <text x="38" y="130" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">ALI</text>
+          <!-- Branches to shirts -->
+          <line x1="52" y1="125" x2="135" y2="45" stroke="#ef4444" stroke-width="3"/>
+          <line x1="52" y1="125" x2="135" y2="125" stroke="#3b82f6" stroke-width="3"/>
+          <line x1="52" y1="125" x2="135" y2="205" stroke="#10b981" stroke-width="3"/>
+          <rect x="135" y="29" width="76" height="32" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+          <text x="173" y="50" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="bold">Merah</text>
+          <rect x="135" y="109" width="76" height="32" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="173" y="130" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">Biru</text>
+          <rect x="135" y="189" width="76" height="32" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+          <text x="173" y="210" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">Hijau</text>
+          <!-- Branches to pants -->
+          <g stroke="#64748b" stroke-width="2">
+            <line x1="211" y1="45" x2="290" y2="25"/><line x1="211" y1="45" x2="290" y2="65"/>
+            <line x1="211" y1="125" x2="290" y2="105"/><line x1="211" y1="125" x2="290" y2="145"/>
+            <line x1="211" y1="205" x2="290" y2="185"/><line x1="211" y1="205" x2="290" y2="225"/>
+          </g>
+          <g font-size="12" font-weight="600" fill="#0f172a">
+            <rect x="290" y="12" width="122" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="351" y="28" text-anchor="middle">1. M + Hitam</text>
+            <rect x="290" y="52" width="122" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="351" y="68" text-anchor="middle">2. M + Kelabu</text>
+            <rect x="290" y="92" width="122" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="351" y="108" text-anchor="middle">3. B + Hitam</text>
+            <rect x="290" y="132" width="122" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="351" y="148" text-anchor="middle">4. B + Kelabu</text>
+            <rect x="290" y="172" width="122" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="351" y="188" text-anchor="middle">5. H + Hitam</text>
+            <rect x="290" y="212" width="122" height="24" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="351" y="228" text-anchor="middle">6. H + Kelabu</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card indigo">
+        <h3>Jalan Pintas: Darab Sahaja!</h3>
+        <div class="slots">
+          <div class="slot">3<span>Baju</span></div>
+          <div class="times">&times;</div>
+          <div class="slot">2<span>Seluar</span></div>
+          <div class="times">=</div>
+          <div class="slot teal">6<span>Pasang</span></div>
+        </div>
+        <p style="font-size:14.5px; margin-top:10px;"><strong>Petua Pendaraban:</strong> Jika langkah 1 ada <em>p</em> cara dan langkah 2 ada <em>q</em> cara, jumlah keseluruhan ialah <strong><em>p</em> &times; <em>q</em></strong> cara.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Guna petua pendaraban bila perlu buat pilihan berturutan</span><span>Slaid 5 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 6: Faktorial n! -->
+  <section class="slide">
+    <span class="pill">4.1.2 Notasi Faktorial</span>
+    <h2>Kenali Faktorial (<em>n</em>!) — Sangat Senang!</h2>
+    <div class="formula"><em>n</em>! = <em>n</em> &times; (<em>n</em> &minus; 1) &times; (<em>n</em> &minus; 2) &times; &hellip; &times; 2 &times; 1</div>
+    <div class="cols" style="margin-top:10px;">
+      <div class="card">
+        <h3>Contoh Pengiraan Faktorial</h3>
+        <table>
+          <tr><th>Notasi</th><th>Maksud</th><th>Nilai</th></tr>
+          <tr><td><strong>0!</strong></td><td>Peraturan khas</td><td><strong>1</strong></td></tr>
+          <tr><td><strong>1!</strong></td><td>1</td><td><strong>1</strong></td></tr>
+          <tr><td><strong>3!</strong></td><td>3 &times; 2 &times; 1</td><td><strong>6</strong></td></tr>
+          <tr><td><strong>4!</strong></td><td>4 &times; 3 &times; 2 &times; 1</td><td><strong>24</strong></td></tr>
+          <tr><td><strong>5!</strong></td><td>5 &times; 4 &times; 3 &times; 2 &times; 1</td><td><strong>120</strong></td></tr>
+        </table>
+      </div>
+      <div class="card indigo">
+        <h3>Fahami Maksudnya</h3>
+        <p style="font-size:15px; margin-bottom:10px;"><strong>Soalan:</strong> Berapa cara menyusun <strong>4 buku berbeza</strong> di atas rak?</p>
+        <div class="slots">
+          <div class="slot">4<span>Buku 1</span></div><div class="times">&times;</div>
+          <div class="slot">3<span>Baki</span></div><div class="times">&times;</div>
+          <div class="slot">2<span>Baki</span></div><div class="times">&times;</div>
+          <div class="slot">1<span>Akhir</span></div>
+        </div>
+        <div class="ans-box">Jumlah cara = 4! = 24 cara</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Tip Kalkulator:</strong> Tekan nombor &rarr; tekan butang <strong><code>x!</code></strong> (atau <code>SHIFT</code> + <code>x<sup>-1</sup></code> pada kalkulator Casio fx-570).</div>
+    <div class="footer"><span>Bilangan cara menyusun n objek berbeza = n!</span><span>Slaid 6 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 7: Pilih Atur nPr -->
+  <section class="slide">
+    <span class="pill">4.1.3 Rumus Pilih Atur</span>
+    <h2>Pilih Atur <em>r</em> Objek Daripada <em>n</em> Objek (<sup><em>n</em></sup><em>P</em><sub><em>r</em></sub>)</h2>
+    <p style="font-size:15.5px;">Bila kita ada <strong><em>n</em> objek berbeza</strong>, tapi cuma mahu pilih dan susun <strong><em>r</em> objek sahaja</strong>:</p>
+    <div class="formula"><sup><em>n</em></sup><em>P</em><sub><em>r</em></sub> = <em>n</em>! / (<em>n</em> &minus; <em>r</em>)!</div>
+    <div class="cols">
+      <div class="card amber">
+        <h3>Contoh Soalan 1</h3>
+        <p style="font-size:15px;">Daripada <strong>6 orang pelajar</strong>, berapa cara melantik seorang <strong>Presiden</strong>, <strong>Naib Presiden</strong> dan <strong>Setiausaha</strong>?</p>
+        <p style="font-size:13.5px; color:#78350f; margin-top:8px;"><em>Kenapa Pilih Atur?</em><br>Sebab jawatan berbeza &rarr; <strong>susunan PENTING!</strong></p>
+        <div class="slots">
+          <div class="slot fixed">6<span>Pres.</span></div><div class="times">&times;</div>
+          <div class="slot fixed">5<span>Naib</span></div><div class="times">&times;</div>
+          <div class="slot fixed">4<span>S/U</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Penyelesaian Langkah demi Langkah</h3>
+        <div class="step"><div class="step-num">1</div><div>Kenal pasti nilai: <strong><em>n</em> = 6</strong> (semua pelajar), <strong><em>r</em> = 3</strong> (jawatan).</div></div>
+        <div class="step"><div class="step-num">2</div><div>Masukkan ke dalam rumus:<br><sup>6</sup><em>P</em><sub>3</sub> = 6! / (6 &minus; 3)! = 6! / 3!</div></div>
+        <div class="step"><div class="step-num">3</div><div>Potong faktorial sama:<br>(6 &times; 5 &times; 4 &times; <del>3!</del>) / <del>3!</del> = 6 &times; 5 &times; 4</div></div>
+        <div class="ans-box">Jawapan = 120 cara</div>
+      </div>
+    </div>
+    <div class="footer"><span>Kalkulator: tekan 6 &rarr; nPr &rarr; 3 &rarr; =</span><span>Slaid 7 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 8: Pilih Atur Bulatan -->
+  <section class="slide">
+    <span class="pill">4.1.4 Susunan Bulatan</span>
+    <h2>Pilih Atur Dalam Bulatan: (<em>n</em> &minus; 1)!</h2>
+    <div class="cols-64">
+      <div class="card" style="text-align:center;">
+        <svg viewBox="0 0 320 220" width="100%" style="max-height:240px;">
+          <circle cx="160" cy="112" r="64" fill="#eef2ff" stroke="#4f46e5" stroke-width="4" stroke-dasharray="7 4"/>
+          <text x="160" y="116" text-anchor="middle" fill="#3730a3" font-size="14" font-weight="bold">Meja Bulat</text>
+          <!-- Fixed Seat A -->
+          <circle cx="160" cy="36" r="19" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+          <text x="160" y="41" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">A</text>
+          <text x="160" y="13" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold">TETAPKAN 1!</text>
+          <!-- Other 4 seats -->
+          <circle cx="232" cy="88" r="17" fill="#0d9488"/><text x="232" y="93" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">B</text>
+          <circle cx="206" cy="170" r="17" fill="#0d9488"/><text x="206" y="175" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">C</text>
+          <circle cx="114" cy="170" r="17" fill="#0d9488"/><text x="114" y="175" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">D</text>
+          <circle cx="88" cy="88" r="17" fill="#0d9488"/><text x="88" y="93" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">E</text>
+          <path d="M 225 56 Q 260 95 245 140" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+        <p style="font-size:13px; color:#475569;">Dalam bulatan, tiada "mula" atau "akhir". Jika semua berputar sekali, susunan tetap sama!</p>
+      </div>
+      <div class="card indigo">
+        <h3>Rumus &amp; Contoh</h3>
+        <div class="formula sm">Bulatan = (<em>n</em> &minus; 1)!</div>
+        <p style="font-size:14.5px; margin:8px 0;"><strong>Soalan:</strong> Berapa cara <strong>5 orang</strong> (A, B, C, D, E) boleh duduk mengelilingi sebuah meja bulat?</p>
+        <div class="step"><div class="step-num">1</div><div>Tetapkan seorang (A) sebagai titik rujukan.</div></div>
+        <div class="step"><div class="step-num">2</div><div>Baki <strong>4 orang</strong> boleh disusun sesuka hati: (5 &minus; 1)! = 4!</div></div>
+        <div class="ans-box">4! = 4 &times; 3 &times; 2 &times; 1 = 24 cara</div>
+      </div>
+    </div>
+    <div class="footer"><span>Meja bulat / gelang / rantai kunci = tolak 1 dahulu!</span><span>Slaid 8 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 9: Objek Serupa / Huruf Berulang -->
+  <section class="slide">
+    <span class="pill">4.1.5 Objek Yang Serupa</span>
+    <h2>Pilih Atur Huruf / Objek Yang Berulang</h2>
+    <div class="formula">Bilangan susunan = <em>n</em>! / (<em>a</em>! &times; <em>b</em>! &times; <em>c</em>! &hellip;)</div>
+    <p style="font-size:14.5px; text-align:center; color:#475569; margin-bottom:10px;"><em>n</em> = jumlah semua objek &nbsp;|&nbsp; <em>a, b, c</em> = bilangan setiap objek yang sama (berulang)</p>
+    <div class="cols">
+      <div class="card amber">
+        <h3>Contoh Soalan 2</h3>
+        <p style="font-size:15px;">Cari bilangan susunan berbeza yang boleh dibentuk daripada semua huruf dalam perkataan:</p>
+        <div class="slots" style="margin-top:16px;">
+          <div class="slot fixed">K</div><div class="slot teal">A</div><div class="slot">T</div><div class="slot teal">A</div><div class="slot fixed">K</div>
+        </div>
+        <p style="font-size:13.5px; text-align:center; color:#475569;">Jika dua huruf <strong>K</strong> bertukar tempat, perkataan masih sama!</p>
+      </div>
+      <div class="card">
+        <h3>Penyelesaian Langkah demi Langkah</h3>
+        <div class="step"><div class="step-num">1</div><div>Kira jumlah huruf: <strong><em>n</em> = 5</strong>.</div></div>
+        <div class="step"><div class="step-num">2</div><div>Kira huruf yang berulang:<br>&bull; Huruf <strong>K</strong> = <strong>2</strong> kali<br>&bull; Huruf <strong>A</strong> = <strong>2</strong> kali<br>&bull; Huruf T = 1 kali (tak perlu bahagi 1!)</div></div>
+        <div class="step"><div class="step-num">3</div><div>Kira: 5! / (2! &times; 2!) = 120 / (2 &times; 2) = 120 / 4</div></div>
+        <div class="ans-box">Jawapan = 30 susunan</div>
+      </div>
+    </div>
+    <div class="footer"><span>Bahagikan dengan faktorial objek yang sama supaya tak kira dua kali!</span><span>Slaid 9 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 10: Pilih Atur Bersyarat (Kata Ikat & Digit) -->
+  <section class="slide">
+    <span class="pill rose">4.1.6 Format Soalan SPM</span>
+    <h2>Pilih Atur Bersyarat (Teknik "Ikat" &amp; Slot)</h2>
+    <div class="cols">
+      <div class="card indigo">
+        <h3>Contoh A: Huruf Mesti Bersebelahan</h3>
+        <p style="font-size:14px;">Susun huruf <strong>S, U, R, A, T</strong> dengan syarat huruf vokal (<strong>U, A</strong>) <strong>mesti bersebelahan</strong>.</p>
+        <div class="slots" style="margin:10px 0;">
+          <div class="slot fixed" style="width:94px;">(U A)<span>Ikat jadi 1!</span></div>
+          <div class="slot">S</div><div class="slot">R</div><div class="slot">T</div>
+        </div>
+        <div class="step"><div class="step-num">1</div><div>Susun <strong>4 blok</strong> [(UA), S, R, T] = <strong>4! = 24</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>Dalam ikatan, U &amp; A boleh tukar tempat = <strong>2! = 2</strong></div></div>
+        <div class="ans-box">24 &times; 2 = 48 susunan</div>
+      </div>
+      <div class="card teal">
+        <h3>Contoh B: Nombor Genap 3 Digit</h3>
+        <p style="font-size:14px;">Bentuk nombor <strong>genap 3 digit</strong> daripada <strong>{1, 2, 3, 4, 5}</strong> tanpa ulangan.</p>
+        <div class="slots" style="margin:10px 0;">
+          <div class="slot">4<span>Baki</span></div><div class="times">&times;</div>
+          <div class="slot">3<span>Baki</span></div><div class="times">&times;</div>
+          <div class="slot teal">2<span>2 atau 4</span></div>
+        </div>
+        <div class="step"><div class="step-num teal">1</div><div><strong>Isi syarat dahulu!</strong> Digit akhir mesti 2 atau 4 &rarr; <strong>2 cara</strong>.</div></div>
+        <div class="step"><div class="step-num teal">2</div><div>Baki 4 digit untuk 2 tempat depan &rarr; <strong><sup>4</sup><em>P</em><sub>2</sub> = 4 &times; 3 = 12</strong></div></div>
+        <div class="ans-box">12 &times; 2 = 24 nombor genap</div>
+      </div>
+    </div>
+    <div class="tip"><strong>Petua Emas SPM:</strong> Untuk soalan bersyarat, sentiasa <strong>selesaikan tempat yang ada syarat dahulu!</strong></div>
+    <div class="footer"><span>Dua teknik paling kerap keluar dalam Kertas 1 &amp; 2 SPM</span><span>Slaid 10 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 11: Pembahagi Bahagian 4.2 -->
+  <section class="slide section-green">
+    <div class="float-sym" style="right:60px; top:70px; font-size:120px;"><sup>n</sup>C<sub>r</sub></div>
+    <div class="float-sym" style="right:110px; bottom:90px; font-size:66px; animation-delay:1s;">{A,B} = {B,A}</div>
+    <span class="pill">Subtopik 4.2</span>
+    <h1>Gabungan<br>(Combinations)</h1>
+    <p style="margin-top:10px;">Kata kunci emas: <strong>SUSUNAN TAK PENTING!</strong><br>Contoh: Pilih pasukan <strong>{Ali, Abu}</strong> = <strong>{Abu, Ali}</strong>. Pilih topping piza <strong>{Keju, Ayam}</strong> = <strong>{Ayam, Keju}</strong>.</p>
+    <div class="footer"><span>KSSM Matematik Tambahan Tingkatan 5 — 4.2 Gabungan</span><span>Slaid 11 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 12: Konsep & Rumus Gabungan -->
+  <section class="slide">
+    <span class="pill teal">4.2.1 Rumus Gabungan</span>
+    <h2 class="teal-bar">Gabungan <em>r</em> Objek Daripada <em>n</em> Objek (<sup><em>n</em></sup><em>C</em><sub><em>r</em></sub>)</h2>
+    <div class="formula teal"><sup><em>n</em></sup><em>C</em><sub><em>r</em></sub> = <em>n</em>! / [<em>r</em>! (<em>n</em> &minus; <em>r</em>)!] &nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp; <sup><em>n</em></sup><em>C</em><sub><em>r</em></sub> = <sup><em>n</em></sup><em>P</em><sub><em>r</em></sub> / <em>r</em>!</div>
+    <div class="cols">
+      <div class="card teal">
+        <h3>Contoh Soalan 3</h3>
+        <p style="font-size:15px;">Daripada <strong>6 orang pelajar</strong>, berapa cara membentuk satu <strong>jawatankuasa 3 orang</strong> (<em>tiada jawatan khusus</em>)?</p>
+        <p style="font-size:13.5px; color:#0f766e; margin-top:8px;"><em>Bandingkan dengan Contoh Slaid 7!</em><br>Ali, Abu, Siti = Siti, Abu, Ali (satu kumpulan yang sama!)</p>
+      </div>
+      <div class="card">
+        <h3>Penyelesaian Langkah demi Langkah</h3>
+        <div class="step"><div class="step-num teal">1</div><div>Susunan <strong>tak penting</strong> &rarr; guna <sup><em>n</em></sup><em>C</em><sub><em>r</em></sub>.</div></div>
+        <div class="step"><div class="step-num teal">2</div><div><strong><em>n</em> = 6</strong>, <strong><em>r</em> = 3</strong> &rArr; <sup>6</sup><em>C</em><sub>3</sub> = 6! / (3! &times; 3!)</div></div>
+        <div class="step"><div class="step-num teal">3</div><div>(6 &times; 5 &times; 4) / (3 &times; 2 &times; 1) = 120 / 6</div></div>
+        <div class="ans-box">Jawapan = 20 cara (<sup>6</sup><em>P</em><sub>3</sub> = 120 = 20 &times; 3!)</div>
+      </div>
+    </div>
+    <div class="footer"><span>Kalkulator: tekan 6 &rarr; nCr &rarr; 3 &rarr; =</span><span>Slaid 12 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 13: Perbandingan Pilih Atur vs Gabungan -->
+  <section class="slide">
+    <span class="pill amber">Jangan Keliru!</span>
+    <h2 class="amber-bar">Beza Pilih Atur (<em>P</em>) vs Gabungan (<em>C</em>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Ciri</th>
+          <th style="width:38%; background:#3730a3;">Pilih Atur (<sup><em>n</em></sup><em>P</em><sub><em>r</em></sub>)</th>
+          <th style="width:38%; background:#0f766e;">Gabungan (<sup><em>n</em></sup><em>C</em><sub><em>r</em></sub>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Susunan?</strong></td><td><strong>PENTING</strong> (AB &ne; BA)</td><td><strong>TIDAK PENTING</strong> (AB = BA)</td></tr>
+        <tr><td><strong>Kata Kunci Soalan</strong></td><td>Susun, beratur, nombor kod, PIN, jawatan khusus (Presiden/Naib), pingat (Emas/Perak)</td><td>Pilih, bentuk pasukan, jawatankuasa, kumpulan, menu, topping, ambil bola</td></tr>
+        <tr><td><strong>Rumus</strong></td><td><em>n</em>! / (<em>n</em> &minus; <em>r</em>)!</td><td><em>n</em>! / [<em>r</em>!(<em>n</em> &minus; <em>r</em>)!]</td></tr>
+        <tr><td><strong>Saiz Nilai</strong></td><td>Lebih <strong>BESAR</strong></td><td>Lebih <strong>KECIL</strong> (dibahagi <em>r</em>!)</td></tr>
+      </tbody>
+    </table>
+    <div class="cols" style="margin-top:14px; flex:0;">
+      <div class="card indigo" style="text-align:center;"><strong>Ujian Pantas:</strong> "Kalau saya tukar kedudukan dua orang/benda, adakah ia dikira hasil <em>berbeza</em>?" &rarr; <strong>YA = Pilih Atur (P)</strong></div>
+      <div class="card teal" style="text-align:center;"><strong>Ujian Pantas:</strong> "Kalau saya tukar kedudukan, adakah kumpulan masih <em>sama</em>?" &rarr; <strong>YA = Gabungan (C)</strong></div>
+    </div>
+    <div class="footer"><span>Trik paling mudah elak salah pilih rumus dalam exam!</span><span>Slaid 13 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 14: Gabungan Bersyarat (Kes) -->
+  <section class="slide">
+    <span class="pill teal">4.2.2 Gabungan Bersyarat</span>
+    <h2 class="teal-bar">Soalan "Sekurang-kurangnya" (Pecah Kepada Kes!)</h2>
+    <div class="card amber" style="margin-bottom:12px;">
+      <p style="font-size:15.5px;"><strong>Contoh Soalan 4 (Format SPM):</strong> Sebuah kelab mempunyai <strong>4 lelaki (L)</strong> dan <strong>5 perempuan (P)</strong>. Cari bilangan cara memilih satu pasukan <strong>3 orang</strong> yang mengandungi <strong>sekurang-kurangnya 2 orang perempuan</strong>.</p>
+    </div>
+    <div class="cols">
+      <div class="card teal">
+        <h3>Kes 1: Tepat 2P dan 1L</h3>
+        <div class="step"><div class="step-num teal">1</div><div>Pilih 2 daripada 5P: <sup>5</sup><em>C</em><sub>2</sub> = <strong>10</strong></div></div>
+        <div class="step"><div class="step-num teal">2</div><div>Pilih 1 daripada 4L: <sup>4</sup><em>C</em><sub>1</sub> = <strong>4</strong></div></div>
+        <div class="step"><div class="step-num teal">3</div><div>"DAN" = <strong>DARAB</strong> &rArr; 10 &times; 4 = <strong>40 cara</strong></div></div>
+      </div>
+      <div class="card indigo">
+        <h3>Kes 2: Tepat 3P dan 0L</h3>
+        <div class="step"><div class="step-num">1</div><div>Pilih 3 daripada 5P: <sup>5</sup><em>C</em><sub>3</sub> = <strong>10</strong></div></div>
+        <div class="step"><div class="step-num">2</div><div>Pilih 0 daripada 4L: <sup>4</sup><em>C</em><sub>0</sub> = <strong>1</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div>"DAN" = <strong>DARAB</strong> &rArr; 10 &times; 1 = <strong>10 cara</strong></div></div>
+      </div>
+    </div>
+    <div class="ans-box" style="margin-top:12px;">"ATAU" (Kes 1 + Kes 2) = 40 + 10 = <strong>50 cara</strong></div>
+    <div class="footer"><span>Ingat: DAN (&times;) &nbsp;|&nbsp; ATAU (+)</span><span>Slaid 14 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 15: Gabungan "Mesti Dipilih" -->
+  <section class="slide">
+    <span class="pill teal">4.2.3 Strategi Pintas SPM</span>
+    <h2 class="teal-bar">Syarat: Seorang "Mesti Dipilih"</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Contoh Soalan 5</h3>
+        <p style="font-size:15.5px;">Daripada <strong>7 orang pemain badminton</strong>, berapa cara memilih <strong>4 orang</strong> jika <strong>Ali mesti dipilih</strong>?</p>
+        <div class="slots" style="margin-top:16px;">
+          <div class="slot fixed">Ali<span>Sudah ada!</span></div>
+          <div class="slot teal">?</div>
+          <div class="slot teal">?</div>
+          <div class="slot teal">?</div>
+        </div>
+        <p style="font-size:13.5px; color:#475569; text-align:center;">1 tempat sudah penuh oleh Ali!</p>
+      </div>
+      <div class="card teal">
+        <h3>Penyelesaian Langkah demi Langkah</h3>
+        <div class="step"><div class="step-num teal">1</div><div>Letakkan Ali terus dalam pasukan (1 cara).</div></div>
+        <div class="step"><div class="step-num teal">2</div><div>Baki pemain yang boleh dipilih: 7 &minus; 1 = <strong>6 orang</strong>.</div></div>
+        <div class="step"><div class="step-num teal">3</div><div>Baki tempat kosong: 4 &minus; 1 = <strong>3 tempat</strong>.</div></div>
+        <div class="step"><div class="step-num teal">4</div><div>Kira gabungan: <sup>6</sup><em>C</em><sub>3</sub> = (6 &times; 5 &times; 4) / (3 &times; 2 &times; 1)</div></div>
+        <div class="ans-box">Jawapan = 20 cara</div>
+      </div>
+    </div>
+    <div class="footer"><span>Tolak 1 daripada n dan tolak 1 daripada r!</span><span>Slaid 15 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 16: Kuiz Pantas Interaktif -->
+  <section class="slide">
+    <span class="pill rose">Uji Minda Kelas!</span>
+    <h2>Kuiz Pantas (Klik Untuk Tunjuk Jawapan)</h2>
+    <div class="cols-3">
+      <div class="card indigo">
+        <h3>Soalan 1</h3>
+        <p style="font-size:14.5px;">Berapa susunan huruf berbeza daripada perkataan <strong>MALAM</strong>?</p>
+        <button class="quiz-btn" onclick="toggleAns('q1')">Tunjuk Jawapan</button>
+        <div class="quiz-ans" id="q1">
+          <strong>n = 5</strong> (M=2, A=2, L=1)<br>
+          5! / (2! &times; 2!) = 120 / 4 = <strong>30 susunan</strong>
+        </div>
+      </div>
+      <div class="card amber">
+        <h3>Soalan 2</h3>
+        <p style="font-size:14.5px;">Berapa kod PIN <strong>4 digit berbeza</strong> daripada {1, 2, 3, 4, 5, 6}?</p>
+        <button class="quiz-btn" onclick="toggleAns('q2')">Tunjuk Jawapan</button>
+        <div class="quiz-ans" id="q2">
+          Susunan penting &rarr; <sup>6</sup><em>P</em><sub>4</sub><br>
+          6 &times; 5 &times; 4 &times; 3 = <strong>360 kod PIN</strong>
+        </div>
+      </div>
+      <div class="card teal">
+        <h3>Soalan 3</h3>
+        <p style="font-size:14.5px;">Kedai ada 8 perisa aiskrim. Berapa cara pilih <strong>2 perisa berbeza</strong>?</p>
+        <button class="quiz-btn" onclick="toggleAns('q3')">Tunjuk Jawapan</button>
+        <div class="quiz-ans" id="q3">
+          Susunan tak penting &rarr; <sup>8</sup><em>C</em><sub>2</sub><br>
+          (8 &times; 7) / 2 = <strong>28 cara</strong>
+        </div>
+      </div>
+    </div>
+    <div class="tip"><strong>Aktiviti Kelas:</strong> Minta pelajar angkat jari — <strong>P</strong> (tangan kanan) atau <strong>C</strong> (tangan kiri) sebelum cikgu tekan butang jawapan!</div>
+    <div class="footer"><span>Latihan Pengukuhan Interaktif</span><span>Slaid 16 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 17: SPM 1 - Huruf Tidak Bersebelahan -->
+  <section class="slide">
+    <div class="spm-head"><span class="pill rose" style="margin:0;">Bank Soalan SPM 1 &bull; Kertas 1</span><span class="mark-tag">3 Markah</span></div>
+    <h2>Vokal <em>Tidak Boleh</em> Bersebelahan (Kaedah Pelengkap)</h2>
+    <p style="font-size:15px; margin-bottom:10px;">Cari bilangan susunan berbeza bagi semua huruf dalam perkataan <strong>C E R D I K</strong> jika huruf vokal <strong>E</strong> dan <strong>I</strong> <u>tidak boleh bersebelahan</u>.</p>
+    <div class="cols">
+      <div>
+        <div class="stage" id="spm1-stage">
+          <div class="tiles" id="spm1-tiles">
+            <div class="tile">C</div><div class="tile vowel">E</div><div class="tile">R</div>
+            <div class="tile">D</div><div class="tile vowel">I</div><div class="tile">K</div>
+          </div>
+          <div class="stage-msg" id="spm1-msg">Tekan "Mainkan Animasi" untuk lihat konsep!</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-anim" onclick="playSpm1()">&#9654; Mainkan Animasi</button>
+          <button class="btn-scheme" onclick="toggleAns('sc1')">Skema Penandaan SPM</button>
+        </div>
+      </div>
+      <div class="scheme" id="sc1">
+        <div style="font-weight:800; color:#1e1b4b; margin-bottom:6px;">Skema Pemarkahan SPM (K1 / N1):</div>
+        <div class="scheme-row"><span>Jumlah susunan tanpa syarat:<br><strong>6! = 720</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Kes <em>tidak dibenarkan</em> — ikat (E, I) jadi 1 unit:<br><strong>5! &times; 2! = 120 &times; 2 = 240</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Tolak daripada jumlah:<br><strong>720 &minus; 240 = 480</strong></span><span class="mk n">N1</span></div>
+        <div class="ans-box">Jawapan Akhir: 480 cara</div>
+      </div>
+    </div>
+    <div class="footer"><span>Tip SPM: "Tidak bersebelahan" = Jumlah &minus; (Bersebelahan)</span><span>Slaid 17 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 18: SPM 2 - Nombor 4 Digit > 3000 -->
+  <section class="slide">
+    <div class="spm-head"><span class="pill rose" style="margin:0;">Bank Soalan SPM 2 &bull; Kertas 1</span><span class="mark-tag">3 Markah</span></div>
+    <h2>Nombor 4 Digit Lebih Besar Daripada 3000</h2>
+    <p style="font-size:15px; margin-bottom:10px;">Diberi digit <strong>{1, 2, 3, 4, 5}</strong> tanpa ulangan. Cari bilangan nombor <strong>4 digit</strong> yang <u>lebih besar daripada 3000</u>.</p>
+    <div class="cols">
+      <div>
+        <div class="stage">
+          <div class="slots" id="spm2-slots">
+            <div class="slot fixed" id="s2-0">?<span>&ge; 3</span></div>
+            <div class="slot" id="s2-1">?<span>Baki</span></div>
+            <div class="slot" id="s2-2">?<span>Baki</span></div>
+            <div class="slot" id="s2-3">?<span>Baki</span></div>
+          </div>
+          <div class="stage-msg" id="spm2-msg">Isi syarat digit pertama dahulu!</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-anim" onclick="playSpm2()">&#9654; Mainkan Animasi</button>
+          <button class="btn-scheme" onclick="toggleAns('sc2')">Skema Penandaan SPM</button>
+        </div>
+      </div>
+      <div class="scheme" id="sc2">
+        <div style="font-weight:800; color:#1e1b4b; margin-bottom:6px;">Skema Pemarkahan SPM:</div>
+        <div class="scheme-row"><span>Digit pertama mesti <strong>3, 4 atau 5</strong> &rarr; <strong>3 pilihan</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Baki 3 tempat daripada 4 digit tinggal:<br><strong><sup>4</sup><em>P</em><sub>3</sub> = 4 &times; 3 &times; 2 = 24</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Jumlah nombor:<br><strong>3 &times; 24 = 72</strong></span><span class="mk n">N1</span></div>
+        <div class="ans-box">Jawapan Akhir: 72 nombor</div>
+      </div>
+    </div>
+    <div class="footer"><span>Syarat nombor = sentiasa kunci digit yang bersyarat dahulu!</span><span>Slaid 18 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 19: SPM 3 - Bulatan Bersyarat -->
+  <section class="slide">
+    <div class="spm-head"><span class="pill rose" style="margin:0;">Bank Soalan SPM 3 &bull; Kertas 1</span><span class="mark-tag">3 Markah</span></div>
+    <h2>Meja Bulat: Ayah &amp; Ibu Mesti Bersebelahan</h2>
+    <p style="font-size:15px; margin-bottom:10px;"><strong>Ayah, Ibu dan 4 orang anak</strong> duduk mengelilingi sebuah meja bulat. Cari bilangan cara jika <u>Ayah dan Ibu mesti duduk bersebelahan</u>.</p>
+    <div class="cols">
+      <div>
+        <div class="stage">
+          <svg viewBox="0 0 280 185" width="250" height="165">
+            <circle cx="140" cy="96" r="56" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5" stroke-dasharray="6 4"/>
+            <text x="140" y="100" text-anchor="middle" fill="#3730a3" font-size="12" font-weight="bold">5 UNIT</text>
+            <g id="spm3-pair" style="transition: transform 0.5s ease; transform-origin: 140px 96px;">
+              <rect x="94" y="14" width="92" height="34" rx="17" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <text x="120" y="36" id="p3-a" text-anchor="middle" fill="#92400e" font-weight="bold" font-size="12">Ayah</text>
+              <text x="160" y="36" id="p3-b" text-anchor="middle" fill="#92400e" font-weight="bold" font-size="12">Ibu</text>
+            </g>
+            <circle cx="206" cy="74" r="14" fill="#0d9488"/><text x="206" y="78" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">C1</text>
+            <circle cx="186" cy="145" r="14" fill="#0d9488"/><text x="186" y="149" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">C2</text>
+            <circle cx="94" cy="145" r="14" fill="#0d9488"/><text x="94" y="149" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">C3</text>
+            <circle cx="74" cy="74" r="14" fill="#0d9488"/><text x="74" y="78" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">C4</text>
+          </svg>
+          <div class="stage-msg" id="spm3-msg">Ikat (Ayah, Ibu) jadi 1 unit &rarr; susun 5 unit!</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-anim" onclick="playSpm3()">&#9654; Mainkan Animasi</button>
+          <button class="btn-scheme" onclick="toggleAns('sc3')">Skema Penandaan SPM</button>
+        </div>
+      </div>
+      <div class="scheme" id="sc3">
+        <div style="font-weight:800; color:#1e1b4b; margin-bottom:6px;">Skema Pemarkahan SPM:</div>
+        <div class="scheme-row"><span>Ikat (Ayah, Ibu) sebagai 1 unit &rarr; <strong>5 unit</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Susunan bulatan 5 unit:<br><strong>(5 &minus; 1)! = 4! = 24</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Ayah &amp; Ibu bertukar tempat (2!):<br><strong>24 &times; 2! = 48</strong></span><span class="mk n">N1</span></div>
+        <div class="ans-box">Jawapan Akhir: 48 cara</div>
+      </div>
+    </div>
+    <div class="footer"><span>Bulatan + Bersebelahan = (unit &minus; 1)! &times; dalam_ikatan!</span><span>Slaid 19 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 20: SPM 4 - Kertas 2 Jawatankuasa -->
+  <section class="slide">
+    <div class="spm-head"><span class="pill teal" style="margin:0;">Bank Soalan SPM 4 &bull; Kertas 2</span><span class="mark-tag">4 Markah</span></div>
+    <h2 class="teal-bar">Jawatankuasa 4 Orang (5 Lelaki, 6 Perempuan)</h2>
+    <p style="font-size:14.5px; margin-bottom:10px;">Sebuah jawatankuasa <strong>4 orang</strong> dipilih daripada <strong>5L</strong> dan <strong>6P</strong>. Cari bilangan cara jika:<br><strong>(a)</strong> Bilangan lelaki dan perempuan adalah sama. &nbsp;&nbsp; <strong>(b)</strong> Sekurang-kurangnya seorang lelaki dipilih.</p>
+    <div class="cols">
+      <div>
+        <div class="stage">
+          <div id="spm4-pool" style="text-align:center;">
+            <span class="dot-person dot-l">L1</span><span class="dot-person dot-l">L2</span><span class="dot-person dot-l">L3</span><span class="dot-person dot-l">L4</span><span class="dot-person dot-l">L5</span><br>
+            <span class="dot-person dot-p">P1</span><span class="dot-person dot-p">P2</span><span class="dot-person dot-p">P3</span><span class="dot-person dot-p">P4</span><span class="dot-person dot-p">P5</span><span class="dot-person dot-p">P6</span>
+          </div>
+          <div class="stage-msg" id="spm4-msg">Tekan animasi untuk visual pilihan 2L + 2P!</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-anim" onclick="playSpm4()">&#9654; Mainkan Animasi</button>
+          <button class="btn-scheme" onclick="toggleAns('sc4')">Skema Penandaan SPM</button>
+        </div>
+      </div>
+      <div class="scheme" id="sc4">
+        <div style="font-weight:800; color:#064e3b; margin-bottom:6px;">Skema Pemarkahan SPM (Kertas 2):</div>
+        <div class="scheme-row"><span><strong>(a)</strong> 2L dan 2P: <sup>5</sup><em>C</em><sub>2</sub> &times; <sup>6</sup><em>C</em><sub>2</sub> = 10 &times; 15</span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span><strong>(a)</strong> Nilai akhir = <strong>150</strong></span><span class="mk n">N1</span></div>
+        <div class="scheme-row"><span><strong>(b)</strong> Pelengkap (Jumlah &minus; semua P):<br><sup>11</sup><em>C</em><sub>4</sub> &minus; <sup>6</sup><em>C</em><sub>4</sub> = 330 &minus; 15</span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span><strong>(b)</strong> Nilai akhir = <strong>315</strong></span><span class="mk n">N1</span></div>
+      </div>
+    </div>
+    <div class="footer"><span>"Sekurang-kurangnya 1" paling cepat guna kaedah pelengkap!</span><span>Slaid 20 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 21: SPM 5 - Ali & Bala Tidak Boleh Bersama -->
+  <section class="slide">
+    <div class="spm-head"><span class="pill teal" style="margin:0;">Bank Soalan SPM 5 &bull; Kertas 1</span><span class="mark-tag">3 Markah</span></div>
+    <h2 class="teal-bar">Ali dan Bala Tidak Boleh Dipilih Bersama</h2>
+    <p style="font-size:15px; margin-bottom:10px;">Daripada <strong>8 orang pelajar</strong>, <strong>4 orang</strong> akan dipilih ke kem kepimpinan. Jika <u>Ali dan Bala tidak boleh dipilih bersama</u>, cari bilangan cara pemilihan.</p>
+    <div class="cols">
+      <div>
+        <div class="stage">
+          <div id="spm5-pool" style="text-align:center;">
+            <span class="dot-person dot-l" id="p5-ali" style="width:44px;border-radius:10px;">Ali</span>
+            <span class="dot-person dot-l" id="p5-bala" style="width:48px;border-radius:10px;">Bala</span><br>
+            <span class="dot-person dot-p">3</span><span class="dot-person dot-p">4</span><span class="dot-person dot-p">5</span><span class="dot-person dot-p">6</span><span class="dot-person dot-p">7</span><span class="dot-person dot-p">8</span>
+          </div>
+          <div class="stage-msg" id="spm5-msg">Buang kes di mana Ali &amp; Bala dua-dua terpilih!</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-anim" onclick="playSpm5()">&#9654; Mainkan Animasi</button>
+          <button class="btn-scheme" onclick="toggleAns('sc5')">Skema Penandaan SPM</button>
+        </div>
+      </div>
+      <div class="scheme" id="sc5">
+        <div style="font-weight:800; color:#064e3b; margin-bottom:6px;">Skema Pemarkahan SPM:</div>
+        <div class="scheme-row"><span>Jumlah tanpa syarat:<br><strong><sup>8</sup><em>C</em><sub>4</sub> = 70</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Kes <em>tidak dibenarkan</em> (Ali &amp; Bala dua-dua ada):<br>Pilih 2 baki daripada 6 &rarr; <strong><sup>6</sup><em>C</em><sub>2</sub> = 15</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Jumlah dibenarkan:<br><strong>70 &minus; 15 = 55</strong></span><span class="mk n">N1</span></div>
+        <div class="ans-box">Jawapan Akhir: 55 cara</div>
+      </div>
+    </div>
+    <div class="footer"><span>Kaedah pelengkap elak kira banyak kes!</span><span>Slaid 21 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 22: SPM 6 - KBAT Gabung + Pilih Atur -->
+  <section class="slide">
+    <div class="spm-head"><span class="pill amber" style="margin:0;">Bank Soalan SPM 6 &bull; KBAT (Kertas 2)</span><span class="mark-tag">4 Markah</span></div>
+    <h2 class="amber-bar">Gabungan + Pilih Atur (Pilih Dulu, Baru Susun!)</h2>
+    <p style="font-size:15px; margin-bottom:10px;">Diberi <strong>5 vokal (A, E, I, O, U)</strong> dan <strong>6 konsonan (B, C, D, F, G, H)</strong>. Sebuah kod <strong>4 huruf berbeza</strong> dibentuk menggunakan <strong>2 vokal dan 2 konsonan</strong>. Cari bilangan kod.</p>
+    <div class="cols">
+      <div>
+        <div class="stage">
+          <div class="tiles" id="spm6-tiles">
+            <div class="tile vowel">A</div><div class="tile vowel">E</div>
+            <div class="tile cons">B</div><div class="tile cons">C</div>
+          </div>
+          <div class="stage-msg" id="spm6-msg">Langkah 1: Pilih (C) &rarr; Langkah 2: Susun (4!)</div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn-anim" onclick="playSpm6()">&#9654; Mainkan Animasi</button>
+          <button class="btn-scheme" onclick="toggleAns('sc6')">Skema Penandaan SPM</button>
+        </div>
+      </div>
+      <div class="scheme" id="sc6">
+        <div style="font-weight:800; color:#78350f; margin-bottom:6px;">Skema Pemarkahan SPM (KBAT):</div>
+        <div class="scheme-row"><span><strong>Langkah 1 (Pilih):</strong> 2 vokal &amp; 2 konsonan<br><strong><sup>5</sup><em>C</em><sub>2</sub> &times; <sup>6</sup><em>C</em><sub>2</sub> = 10 &times; 15 = 150</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span><strong>Langkah 2 (Susun):</strong> 4 huruf dipilih<br><strong>4! = 24</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Gabungkan: <strong>150 &times; 24</strong></span><span class="mk">K1</span></div>
+        <div class="scheme-row"><span>Nilai akhir = <strong>3 600 kod</strong></span><span class="mk n">N1</span></div>
+      </div>
+    </div>
+    <div class="footer"><span>Formula KBAT: PILIH (<sup>n</sup>C<sub>r</sub>) &times; SUSUN (r!)</span><span>Slaid 22 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 17: Rumusan Formula -->
+  <section class="slide">
+    <span class="pill">Cheat Sheet SPM</span>
+    <h2>Rumusan Formula Penting Bab 4</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:32%">Situasi</th>
+          <th style="width:32%">Rumus</th>
+          <th style="width:36%">Petua Ingat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Susun semua <em>n</em> objek berbeza</strong></td><td><strong><em>n</em>!</strong></td><td>Isi semua slot: n &times; (n&minus;1) &times; &hellip; &times; 1</td></tr>
+        <tr><td><strong>Susun <em>r</em> daripada <em>n</em> objek (P)</strong></td><td><strong><sup><em>n</em></sup><em>P</em><sub><em>r</em></sub> = <em>n</em>! / (<em>n</em> &minus; <em>r</em>)!</strong></td><td>Susunan / jawatan <strong>PENTING</strong></td></tr>
+        <tr><td><strong>Susunan dalam bulatan</strong></td><td><strong>(<em>n</em> &minus; 1)!</strong></td><td>Tetapkan 1 sebagai rujukan</td></tr>
+        <tr><td><strong>Susunan objek serupa</strong></td><td><strong><em>n</em>! / (<em>a</em>! <em>b</em>! <em>c</em>! &hellip;)</strong></td><td>Bahagi faktorial huruf berulang</td></tr>
+        <tr><td><strong>Pilih <em>r</em> daripada <em>n</em> objek (C)</strong></td><td><strong><sup><em>n</em></sup><em>C</em><sub><em>r</em></sub> = <em>n</em>! / [<em>r</em>!(<em>n</em> &minus; <em>r</em>)!]</strong></td><td>Susunan <strong>TIDAK PENTING</strong></td></tr>
+        <tr><td><strong>Objek mesti bersebelahan</strong></td><td><strong>Ikat jadi 1 blok!</strong></td><td>Susun blok &times; susun dalam blok</td></tr>
+      </tbody>
+    </table>
+    <div class="cols" style="margin-top:12px; flex:0;">
+      <div class="card indigo" style="text-align:center;"><strong>"DAN"</strong> &rarr; <strong>DARAB (&times;)</strong><br><span style="font-size:13px;">(buat langkah 1 <em>dan</em> langkah 2)</span></div>
+      <div class="card amber" style="text-align:center;"><strong>"ATAU"</strong> &rarr; <strong>TAMBAH (+)</strong><br><span style="font-size:13px;">(Kes 1 <em>atau</em> Kes 2)</span></div>
+    </div>
+    <div class="footer"><span>Simpan slaid ini sebagai rujukan ulang kaji!</span><span>Slaid 23 / 24</span></div>
+  </section>
+
+  <!-- SLIDE 24: Penutup -->
+  <section class="slide cover">
+    <div class="float-sym" style="top:44px; right:80px; font-size:84px;">100%</div>
+    <div class="float-sym" style="bottom:60px; right:120px; font-size:68px; animation-delay:0.8s;">A+</div>
+    <span class="pill">Tahniah!</span>
+    <h1>Anda Sudah Kuasai Asas<br>Pilih Atur &amp; Gabungan!</h1>
+    <p>Langkah seterusnya: buat latihan buku teks KSSM Matematik Tambahan Tingkatan 5 (Bab 4: Latih Kendiri 4.1–4.2) dan biasakan diri kenal pasti kata kunci soalan SPM.</p>
+    <div class="tags-row">
+      <div class="cover-tag">Ada soalan? Tanya cikgu sekarang!</div>
+      <div class="cover-tag">Tekan <strong>P</strong> untuk cetak / simpan nota PDF</div>
+    </div>
+    <div class="footer"><span>Selamat Maju Jaya dalam SPM!</span><span>Slaid 24 / 24</span></div>
+  </section>
+
+  <div class="progress" id="progress"></div>
+</div>
+
+<div class="controls">
+  <span>Guna <strong>&larr; / &rarr;</strong> atau Space untuk tukar slaid &bull; Tekan <strong>P</strong> untuk simpan PDF</span>
+  <div>
+    <button onclick="prevSlide()">&larr; Sebelum</button>
+    <button onclick="nextSlide()">Seterusnya &rarr;</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  let idx = 0;
+
+  function showSlide(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+  }
+  function nextSlide() { showSlide(idx + 1); }
+  function prevSlide() { showSlide(idx - 1); }
+  function toggleAns(id) {
+    document.getElementById(id).classList.toggle('show');
+  }
+
+  // --- Animasi Interaktif Soalan SPM ---
+  function playSpm1() {
+    const t = document.getElementById('spm1-tiles');
+    const m = document.getElementById('spm1-msg');
+    t.innerHTML = '<div class="tile">C</div><div class="tile vowel">E</div><div class="tile">R</div><div class="tile">D</div><div class="tile vowel">I</div><div class="tile">K</div>';
+    m.textContent = '1) Jumlah semua susunan: 6! = 720';
+    setTimeout(() => {
+      t.innerHTML = '<div class="tile">C</div><div class="tile locked" style="width:94px;">(E I)</div><div class="tile">R</div><div class="tile">D</div><div class="tile">K</div>';
+      m.textContent = '2) Kes DILARANG (E, I rapat): 5! × 2! = 240';
+    }, 1100);
+    setTimeout(() => {
+      t.innerHTML = '<div class="tile glow">C</div><div class="tile vowel">E</div><div class="tile glow">R</div><div class="tile vowel">I</div><div class="tile glow">D</div><div class="tile">K</div>';
+      m.textContent = '3) Tak bersebelahan: 720 − 240 = 480 cara! ✅';
+    }, 2400);
+  }
+
+  function playSpm2() {
+    const s0 = document.getElementById('s2-0');
+    const s1 = document.getElementById('s2-1');
+    const s2 = document.getElementById('s2-2');
+    const s3 = document.getElementById('s2-3');
+    const m = document.getElementById('spm2-msg');
+    [s0,s1,s2,s3].forEach(el => { el.classList.remove('glow'); el.firstChild.textContent = '?'; });
+    m.textContent = '1) Digit pertama mesti 3, 4 atau 5...';
+    const opts = ['3','4','5'];
+    let i = 0;
+    const iv = setInterval(() => {
+      s0.firstChild.textContent = opts[i % 3];
+      i++;
+      if (i > 5) {
+        clearInterval(iv);
+        s0.firstChild.textContent = '3';
+        s0.classList.add('glow');
+        m.textContent = '3 pilihan untuk slot depan!';
+        setTimeout(() => { s1.firstChild.textContent = '4'; s1.classList.add('glow'); m.textContent = 'Baki 4 digit untuk slot ke-2'; }, 500);
+        setTimeout(() => { s2.firstChild.textContent = '3'; s2.classList.add('glow'); m.textContent = 'Baki 3 digit untuk slot ke-3'; }, 1000);
+        setTimeout(() => { s3.firstChild.textContent = '2'; s3.classList.add('glow'); m.textContent = '3 × 4 × 3 × 2 = 72 nombor! ✅'; }, 1500);
+      }
+    }, 180);
+  }
+
+  let spm3Rot = 0;
+  function playSpm3() {
+    const pair = document.getElementById('spm3-pair');
+    const a = document.getElementById('p3-a');
+    const b = document.getElementById('p3-b');
+    const m = document.getElementById('spm3-msg');
+    spm3Rot = (spm3Rot + 72) % 360;
+    pair.style.transform = `rotate(${spm3Rot}deg)`;
+    m.textContent = '1) 5 unit dalam bulatan: (5 − 1)! = 24 cara';
+    setTimeout(() => {
+      const tmp = a.textContent; a.textContent = b.textContent; b.textContent = tmp;
+      m.textContent = '2) Ayah ↔ Ibu tukar tempat (× 2!) ⇒ 24 × 2 = 48 cara! ✅';
+    }, 900);
+  }
+
+  function playSpm4() {
+    const pool = document.getElementById('spm4-pool');
+    const dots = pool.querySelectorAll('.dot-person');
+    const m = document.getElementById('spm4-msg');
+    dots.forEach(d => { d.style.opacity = '0.3'; d.style.transform = 'scale(0.9)'; });
+    m.textContent = 'Memilih 2 Lelaki (⁵C₂ = 10)...';
+    setTimeout(() => {
+      dots[0].style.opacity = '1'; dots[0].style.transform = 'scale(1.18)';
+      dots[2].style.opacity = '1'; dots[2].style.transform = 'scale(1.18)';
+    }, 300);
+    setTimeout(() => {
+      m.textContent = 'DAN 2 Perempuan (⁶C₂ = 15)...';
+      dots[5].style.opacity = '1'; dots[5].style.transform = 'scale(1.18)';
+      dots[8].style.opacity = '1'; dots[8].style.transform = 'scale(1.18)';
+    }, 1100);
+    setTimeout(() => {
+      m.textContent = '10 × 15 = 150 cara! (b) ¹¹C₄ − ⁶C₄ = 315 cara! ✅';
+    }, 1900);
+  }
+
+  function playSpm5() {
+    const ali = document.getElementById('p5-ali');
+    const bala = document.getElementById('p5-bala');
+    const m = document.getElementById('spm5-msg');
+    ali.className = 'dot-person dot-l'; bala.className = 'dot-person dot-l';
+    m.textContent = 'Jumlah semua pemilihan: ⁸C₄ = 70 cara';
+    setTimeout(() => {
+      ali.className = 'dot-person dot-bad'; bala.className = 'dot-person dot-bad';
+      m.textContent = '❌ Kes DILARANG: Ali + Bala dua-dua masuk (⁶C₂ = 15)';
+    }, 900);
+    setTimeout(() => {
+      m.textContent = '✅ Dibenarkan: 70 − 15 = 55 cara!';
+    }, 2000);
+  }
+
+  function playSpm6() {
+    const box = document.getElementById('spm6-tiles');
+    const m = document.getElementById('spm6-msg');
+    const perms = [
+      ['A','E','B','C'],
+      ['B','A','C','E'],
+      ['E','C','A','B'],
+      ['C','B','E','A'],
+    ];
+    let step = 0;
+    m.textContent = 'Langkah 1: Pilih 2 vokal & 2 konsonan = 150 set';
+    const iv = setInterval(() => {
+      if (step >= perms.length) {
+        clearInterval(iv);
+        m.textContent = '150 × 4! (24 susunan) = 3 600 kod! ✅';
+        return;
+      }
+      const p = perms[step];
+      box.innerHTML = p.map(ch => {
+        const cls = (ch==='A'||ch==='E') ? 'vowel' : 'cons';
+        return `<div class="tile ${cls} glow">${ch}</div>`;
+      }).join('');
+      m.textContent = `Langkah 2: Susun 4 kad dipilih (${step+1}/24 contoh)...`;
+      step++;
+    }, 650);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); prevSlide();
+    } else if (e.key.toLowerCase() === 'p') {
+      window.print();
+    }
+  });
+  showSlide(0);
+</script>
+</body>
+</html>
