@@ -860,25 +860,37 @@
   <section class="slide">
     <div class="content-z">
       <span class="pill">Part 5 &bull; Matching &amp; Info Transfer (Q14–Q16)</span>
-      <h2><span>Read the Mini Profiles &amp; Complete</span></h2>
-      <div class="cols-3" style="flex:0; margin-bottom:10px;">
-        <div class="card soft" style="padding:10px 13px;font-size:12.5px;"><strong>A — Hana</strong><br>Loves photography and painting. Runs an online art journal every weekend.</div>
-        <div class="card soft" style="padding:10px 13px;font-size:12.5px;"><strong>B — Daniel</strong><br>Passionate about coding. Built a timetable app that helps 200 students revise.</div>
-        <div class="card soft" style="padding:10px 13px;font-size:12.5px;"><strong>C — Mei Ling</strong><br>Volunteers at an animal shelter and organises charity bake sales.</div>
-      </div>
-      <div class="card" style="font-size:13.8px; line-height:1.95;">
-        <p><strong>Q14.</strong> Which student created a useful digital tool for schoolmates? &nbsp;
-          <select class="cloze-select" id="m1"><option value="">Choose</option><option value="A">A — Hana</option><option value="B">B — Daniel</option><option value="C">C — Mei Ling</option></select>
-        </p>
-        <p><strong>Q15.</strong> Who supports animals and raises funds for good causes? &nbsp;
-          <select class="cloze-select" id="m2"><option value="">Choose</option><option value="A">A — Hana</option><option value="B">B — Daniel</option><option value="C">C — Mei Ling</option></select>
-        </p>
-        <p><strong>Q16.</strong> Complete with <em>ONE word</em> from Hana’s profile: Hana runs an online art <input class="blank-input" id="m3" placeholder="type 1 word..."> every weekend.</p>
-        <div style="margin-top:10px; display:flex; align-items:center; gap:12px;">
-          <button class="btn-primary" onclick="checkPart5()">Check Part 5</button>
-          <span id="p5Result" style="font-size:13.5px;font-weight:700;color:var(--plum);"></span>
+      <h2><span>Read the Student Profiles &amp; Answer</span></h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px; flex-shrink:0;">
+        <div class="card soft" style="padding:11px 14px; font-size:13px; line-height:1.45;">
+          <div style="font-weight:800; color:var(--violet); margin-bottom:3px;">A — Hana</div>
+          Loves photography and painting. Runs an online art journal every weekend.
         </div>
-        <div class="feedback" id="fb-p5"></div>
+        <div class="card soft" style="padding:11px 14px; font-size:13px; line-height:1.45;">
+          <div style="font-weight:800; color:var(--violet); margin-bottom:3px;">B — Daniel</div>
+          Passionate about coding. Built a timetable app that helps 200 students revise.
+        </div>
+        <div class="card soft" style="padding:11px 14px; font-size:13px; line-height:1.45;">
+          <div style="font-weight:800; color:var(--violet); margin-bottom:3px;">C — Mei Ling</div>
+          Volunteers at an animal shelter and organises charity bake sales.
+        </div>
+      </div>
+      <div class="card" style="font-size:14px; line-height:1.85; padding:16px 20px; flex-shrink:0;">
+        <div style="font-size:11.5px; font-weight:800; letter-spacing:0.08em; color:var(--violet); text-transform:uppercase; margin-bottom:6px;">Questions (Q14 – Q16)</div>
+        <p style="margin-bottom:8px;"><strong>Q14.</strong> Which student created a useful digital tool for schoolmates? &nbsp;
+          <select class="cloze-select" id="m1"><option value="">Choose...</option><option value="A">A — Hana</option><option value="B">B — Daniel</option><option value="C">C — Mei Ling</option></select>
+        </p>
+        <p style="margin-bottom:8px;"><strong>Q15.</strong> Who supports animals and raises funds for good causes? &nbsp;
+          <select class="cloze-select" id="m2"><option value="">Choose...</option><option value="A">A — Hana</option><option value="B">B — Daniel</option><option value="C">C — Mei Ling</option></select>
+        </p>
+        <p style="margin-bottom:10px;"><strong>Q16.</strong> Complete with <em>ONE word</em> from Hana’s profile:<br>
+          Hana runs an online art <input class="blank-input" id="m3" placeholder="type 1 word..."> every weekend.
+        </p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="btn-primary" onclick="checkPart5()">Check Part 5 Answers</button>
+          <span id="p5Result" style="font-size:13.5px; font-weight:700; color:var(--plum);"></span>
+        </div>
+        <div class="feedback" id="fb-p5" style="margin-top:8px;"></div>
       </div>
     </div>
     <div class="footer"><span>Part 5 Rule: Copy the exact word spelling from the passage!</span><span>Slide 10 / 13</span></div>
